@@ -1432,4 +1432,896 @@ b.placeholder = "Current I (Ampere)";
 a.placeholder = "Image Distance v (cm)";
 b.placeholder = "Object Distance u (cm)";
 }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JARVIS SCIENCE — Class 10 (Ch 6 to 14)</title>
+  <style>
+    :root {
+      --bg-page: #fdfcf7;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --gold-primary: #f59e0b;
+      --gold-soft: #fef3c7;
+      --gold-glow: rgba(245, 158, 11, 0.55);
+      --border-bold: #0f172a;
+      --blue-bg: #dbeafe;
+      --blue-text: #1d4ed8;
+      --red-bg: #fee2e2;
+      --red-text: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* Golden Backlight Glow */
+    .golden-backlight {
+      position: fixed;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 620px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.65) 0%, rgba(245, 158, 11, 0.25) 48%, rgba(253, 252, 247, 0) 75%);
+      filter: blur(30px);
+      z-index: 0;
+      pointer-events: none;
+      animation: goldPulse 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes goldPulse {
+      0% { opacity: 0.8; transform: translateX(-50%) scale(0.96); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1.06); }
+    }
+
+    /* Center Top JARVIS SCIENCE Bubble */
+    header {
+      width: 100%;
+      max-width: 900px;
+      padding: 18px 16px 8px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .jarvis-bubble {
+      background: linear-gradient(135deg, #fffbeb 0%, #fde68a 100%);
+      border: 3.5px solid var(--border-bold);
+      border-radius: 999px;
+      padding: 10px 30px;
+      box-shadow: 0 0 32px var(--gold-glow), 0 4px 0 var(--border-bold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .jarvis-orb {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #d97706;
+      box-shadow: 0 0 10px #f59e0b;
+    }
+
+    .jarvis-bubble h1 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+    }
+
+    .badge-10 {
+      background: #0f172a;
+      color: #fde68a;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Main Chat Feed */
+    main {
+      width: 100%;
+      max-width: 900px;
+      flex: 1;
+      padding: 10px 16px 155px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 1;
+    }
+
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .chip {
+      background: #ffffff;
+      border: 2px solid var(--border-bold);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip:hover { background: var(--gold-soft); }
+
+    .msg {
+      max-width: 92%;
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 2.5px solid var(--border-bold);
+      box-shadow: 0 3px 0 var(--border-bold);
+      line-height: 1.65;
+      font-size: 0.95rem;
+      word-wrap: break-word;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--gold-soft);
+      border-bottom-right-radius: 4px;
+      font-weight: 600;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--bg-card);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .audio-btn {
+      background: #f1f5f9;
+      border: 1.5px solid var(--border-bold);
+      border-radius: 8px;
+      padding: 2px 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .audio-btn:hover { background: #fde68a; }
+
+    /* Blue & Red Key-Point Highlighting */
+    .hl-blue {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border-bottom: 2px solid #2563eb;
+    }
+
+    .hl-red {
+      background: var(--red-bg);
+      color: var(--red-text);
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border-bottom: 2px solid #dc2626;
+    }
+
+    .step-box {
+      margin-top: 8px;
+      background: #f8fafc;
+      border: 2px dashed var(--border-bold);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.9rem;
+    }
+
+    .step-line {
+      padding: 4px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .step-line:last-child {
+      border-bottom: none;
+      font-weight: 800;
+    }
+
+    /* Bold-Outlined Searchbar Dock */
+    .dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 12px 16px 18px;
+      background: linear-gradient(to top, var(--bg-page) 82%, rgba(253, 252, 247, 0));
+      display: flex;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 3.5px solid var(--border-bold);
+      border-radius: 18px;
+      padding: 8px 12px;
+      box-shadow: 0 5px 0 var(--border-bold), 0 0 22px rgba(245, 158, 11, 0.25);
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      font-weight: 600;
+      background: transparent;
+      color: var(--text-main);
+      padding: 6px 4px;
+    }
+
+    .btn-tool {
+      background: #ffffff;
+      border: 2.5px solid var(--border-bold);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-tool:hover { background: var(--gold-soft); }
+    .btn-ask { background: var(--gold-primary); color: #0f172a; }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-body {
+      background: #ffffff;
+      border: 3.5px solid var(--border-bold);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 500px;
+      padding: 20px;
+      box-shadow: 0 8px 0 var(--border-bold);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 2.5px solid var(--border-bold);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="golden-backlight"></div>
+
+  <header>
+    <div class="jarvis-bubble">
+      <span class="jarvis-orb"></span>
+      <h1>JARVIS SCIENCE</h1>
+      <span class="badge-10">CH 6 – 14</span>
+    </div>
+  </header>
+
+  <main id="chatFeed">
+    <div class="quick-bar">
+      <button class="chip" onclick="askPreset('Ch 6 Life Processes Photosynthesis & Digestion')">🌱 Ch 6: Life Processes</button>
+      <button class="chip" onclick="askPreset('Ch 7 Brain Reflex Arc & Hormones')">🧠 Ch 7: Control</button>
+      <button class="chip" onclick="askPreset('Ch 8 Asexual & Sexual Reproduction')">🧬 Ch 8: Reproduction</button>
+      <button class="chip" onclick="askPreset('Ch 9 Mendel Ratios & Sex Determination')">🧪 Ch 9: Heredity</button>
+      <button class="chip" onclick="askPreset('Ch 10 Mirror Lens Formula & Laws of Light')">🔦 Ch 10: Light</button>
+      <button class="chip" onclick="askPreset('Ch 11 Eye Defects Myopia Hypermetropia & Prism')">👁️ Ch 11: Human Eye</button>
+      <button class="chip" onclick="askPreset('Ch 12 Ohm Law Joule Law & Electricity Formulas')">⚡ Ch 12: Electricity</button>
+      <button class="chip" onclick="askPreset('Ch 13 Fleming Rules Solenoid & Domestic Circuit')">🧲 Ch 13: Magnetic</button>
+      <button class="chip" onclick="askPreset('Ch 14 Biogas Solar Cell & Nuclear Fission Fusion')">☀️ Ch 14: Energy</button>
+    </div>
+  </main>
+
+  <!-- Bold Outlined Search Bar + Tools + Settings -->
+  <div class="dock">
+    <div class="search-box">
+      <button class="btn-tool" title="Science & Math Calculator Tool" onclick="toggleModal('toolModal', true)">🧰</button>
+      <button class="btn-tool" id="micBtn" title="Speak Hindi / English" onclick="listenVoice()">🎤</button>
+      <input
+        type="text"
+        id="queryInput"
+        placeholder="Ch 6 se 14 ka koi bhi law, formula, definition ya calculation pooch..."
+        autocomplete="off"
+        onkeydown="if(event.key==='Enter') sendMessage()"
+      />
+      <button class="btn-tool" title="Settings Panel" onclick="toggleModal('settingsModal', true)">⚙️</button>
+      <button class="btn-tool btn-ask" onclick="sendMessage()">Ask ➤</button>
+    </div>
+  </div>
+
+  <!-- Tool Panel Modal -->
+  <div class="modal" id="toolModal">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2>🧰 Science & Math Calculator Tool</h2>
+        <button class="btn-tool" onclick="toggleModal('toolModal', false)">✕</button>
+      </div>
+      <div class="field">
+        <label>Select Solver Mode</label>
+        <select id="solverMode" onchange="updateSolverFields()">
+          <option value="math">Step-by-Step Math Calculator (BODMAS)</option>
+          <option value="ohm">Ch 12: Ohm's Law Solver (V = I × R)</option>
+          <option value="lens">Ch 10: Lens / Mirror Focal Length (1/f = 1/v ± 1/u)</option>
+          <option value="power">Ch 12: Electric Power & Joule Heat (P = V×I, H = I²Rt)</option>
+        </select>
+      </div>
+      <div id="solverInputs">
+        <div class="field">
+          <label>Enter Expression (e.g. 220 * 5 + 100 / 4)</label>
+          <input type="text" id="mathExpr" placeholder="220 * 5 + 100 / 4" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-tool btn-ask" onclick="executeTool()">Solve Step-by-Step</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Panel Modal -->
+  <div class="modal" id="settingsModal">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2>⚙️ Jarvis Settings</h2>
+        <button class="btn-tool" onclick="toggleModal('settingsModal', false)">✕</button>
+      </div>
+      <div class="field">
+        <label>Language Mode (Dost jaisi baat-cheet)</label>
+        <select id="langMode">
+          <option value="hinglish">Hinglish (Hindi + English Friend Mode)</option>
+          <option value="english">English (Clear NCERT Mode)</option>
+          <option value="hindi">Hindi (Saral Hindi)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Auto Voice Read-Aloud</label>
+        <select id="autoSpeak">
+          <option value="off">Off (Click 🔊 button to listen)</option>
+          <option value="on">On (Speak every answer automatically)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>AI Mode</label>
+        <select id="aiMode">
+          <option value="offline">Built-in Chapters 6–14 NCERT Database (Offline)</option>
+          <option value="gemini">Google Gemini API (Free Key)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>API Key (Optional — Offline works without any key)</label>
+        <input type="password" id="userApiKey" placeholder="Paste Gemini API key if using online AI..." />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-tool" onclick="resetChat()">🗑️ Clear Chat</button>
+        <button class="btn-tool btn-ask" onclick="saveConfig()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const store = {
+      get: (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } },
+      set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
+    };
+
+    const config = {
+      lang: store.get("js_lang", "hinglish"),
+      speak: store.get("js_speak", "off"),
+      mode: store.get("js_mode", "offline"),
+      key: store.get("js_key", "")
+    };
+
+    document.getElementById("langMode").value = config.lang;
+    document.getElementById("autoSpeak").value = config.speak;
+    document.getElementById("aiMode").value = config.mode;
+    document.getElementById("userApiKey").value = config.key;
+
+    function toggleModal(id, show) {
+      document.getElementById(id).classList.toggle("open", show);
+    }
+
+    function saveConfig() {
+      config.lang = document.getElementById("langMode").value;
+      config.speak = document.getElementById("autoSpeak").value;
+      config.mode = document.getElementById("aiMode").value;
+      config.key = document.getElementById("userApiKey").value.trim();
+      store.set("js_lang", config.lang);
+      store.set("js_speak", config.speak);
+      store.set("js_mode", config.mode);
+      store.set("js_key", config.key);
+      toggleModal("settingsModal", false);
+      renderBot("Bhai, settings save ho gayi! Ab Ch 6 se 14 ka koi bhi sawal pooch.");
+    }
+
+    function resetChat() {
+      const feed = document.getElementById("chatFeed");
+      const bar = feed.querySelector(".quick-bar");
+      feed.innerHTML = "";
+      if (bar) feed.appendChild(bar);
+      toggleModal("settingsModal", false);
+      welcome();
+    }
+
+    function highlightText(raw) {
+      let safe = String(raw)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+      safe = safe
+        .replace(/\[BLUE\]([\s\S]*?)\[\/BLUE\]/gi, '<span class="hl-blue">$1</span>')
+        .replace(/\[RED\]([\s\S]*?)\[\/RED\]/gi, '<span class="hl-red">$1</span>');
+
+      return safe.replace(/\n/g, "<br>");
+    }
+
+    // Complete Chapters 6 to 14 NCERT Knowledge Base
+    const CHAPTERS_6_TO_14 = [
+      // ===== CHAPTER 6: LIFE PROCESSES =====
+      {
+        tags: ["ch 6", "chapter 6", "life processes", "autotrophic", "heterotrophic", "photosynthesis", "stomata", "guard cells", "chlorophyll"],
+        hinglish: "Bhai, [BLUE]Ch 6: Nutrition & Photosynthesis[/BLUE] ke point-to-point notes:\n• [BLUE]Autotrophic Nutrition[/BLUE]: Organisms jo inorganic raw materials (CO₂ + H₂O) se sunlight aur chlorophyll ki help se apna khana khud banate hain (Green plants).\n• [BLUE]Photosynthesis Equation[/BLUE]: [BLUE]6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O[/BLUE].\n• [BLUE]3 Events[/BLUE]: (1) Chlorophyll dwara light energy absorb karna, (2) Light energy ko chemical energy mein badalna aur H₂O ko H₂ & O₂ mein todna, (3) CO₂ ka carbohydrates mein reduction.\n• [RED]Desert Plants Exam Tip[/RED]: Desert plants raat ko stomata kholkar CO₂ lete hain aur ek intermediate banate hain, phir din mein sunlight se photosynthesis karte hain taaki water loss na ho!",
+        english: "[BLUE]Ch 6: Nutrition & Photosynthesis[/BLUE]:\n• [BLUE]Equation[/BLUE]: 6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O (in presence of sunlight & chlorophyll).\n• [BLUE]Stomata[/BLUE]: Leaf pores regulated by guard cells for gas exchange and transpiration.\n• [RED]Exam Tip[/RED]: Desert plants absorb CO₂ at night to prevent daytime water loss."
+      },
+      {
+        tags: ["digestion", "digestive", "salivary amylase", "pepsin", "hcl", "hydrochloric", "bile", "trypsin", "lipase", "villi", "small intestine"],
+        hinglish: "Dost, [BLUE]Ch 6: Human Digestive System ke Enzymes & Functions[/BLUE]:\n• [BLUE]Mouth (Saliva)[/BLUE]: [BLUE]Salivary Amylase[/BLUE] starch ko simple sugar mein todta hai.\n• [BLUE]Stomach (Gastric Juice)[/BLUE]:\n  1. [BLUE]HCl[/BLUE]: Acidic medium banata hai (Pepsin ke liye) aur germs maarta hai.\n  2. [BLUE]Pepsin[/BLUE]: Proteins ko digest karta hai.\n  3. [BLUE]Mucus[/BLUE]: Stomach ki inner lining ko HCl se bachata hai.\n• [BLUE]Small Intestine[/BLUE]: Complete digestion yahan hota hai:\n  • [BLUE]Bile Juice (Liver)[/BLUE]: Food ko alkaline banata hai aur fats ke bade globules ko chhote globules mein todta hai ([BLUE]Emulsification of fats[/BLUE]).\n  • [BLUE]Pancreatic Juice[/BLUE]: Trypsin (proteins) aur Lipase (emulsified fats).\n  • [BLUE]Villi[/BLUE]: Finger-like projections jo absorption ka surface area badhate hain.",
+        english: "[BLUE]Ch 6: Human Digestive System[/BLUE]:\n• [BLUE]Salivary Amylase[/BLUE]: Digests starch in the mouth.\n• [BLUE]Stomach[/BLUE]: HCl creates an acidic medium for [BLUE]Pepsin[/BLUE] (proteins); mucus protects stomach lining.\n• [BLUE]Small Intestine[/BLUE]: [BLUE]Bile[/BLUE] emulsifies fats; Trypsin digests proteins; Lipase breaks down fats; [BLUE]Villi[/BLUE] increase surface area for absorption."
+      },
+      {
+        tags: ["respiration", "aerobic", "anaerobic", "pyruvate", "atp", "lactic acid", "alveoli", "haemoglobin"],
+        hinglish: "Bhai, [BLUE]Ch 6: Respiration ke 3 Pathways[/BLUE] (Board Exam ka 100% sure question):\n• Cytoplasm mein 6-carbon [BLUE]Glucose[/BLUE] toot kar 3-carbon [BLUE]Pyruvate[/BLUE] + Energy banata hai.\n1. [BLUE]Absence of O₂ (Yeast)[/BLUE]: Ethanol (2-C) + CO₂ + Energy (Fermentation).\n2. [BLUE]Lack of O₂ (Muscle Cells)[/BLUE]: [RED]Lactic Acid (3-C) + Energy[/RED] (Isse muscle cramps aate hain).\n3. [BLUE]Presence of O₂ (Mitochondria)[/BLUE]: CO₂ + H₂O + [BLUE]38 ATP Energy[/BLUE].\n• [BLUE]Alveoli[/BLUE]: Lungs mein balloon-like structures jo gas exchange ke liye maximum surface area dete hain.",
+        english: "[BLUE]Ch 6: Pathways of Glucose Breakdown[/BLUE]:\n• Glucose (6-C) → Pyruvate (3-C) in cytoplasm.\n• [BLUE]Aerobic (Mitochondria)[/BLUE]: CO₂ + H₂O + high ATP.\n• [RED]Lack of O₂ (Muscles)[/RED]: Lactic acid + energy (causes cramps).\n• [BLUE]Absence of O₂ (Yeast)[/BLUE]: Ethanol + CO₂ + energy."
+      },
+      {
+        tags: ["heart", "double circulation", "artery", "vein", "xylem", "phloem", "transpiration", "translocation", "nephron", "excretion"],
+        hinglish: "Dost, [BLUE]Ch 6: Circulation, Plant Transport & Excretion[/BLUE]:\n• [BLUE]Double Circulation[/BLUE]: Ek cycle mein blood heart se 2 baar guzarta hai taaki oxygenated aur deoxygenated blood mix na ho.\n• [BLUE]Arteries vs Veins[/BLUE]: Arteries thick-walled hoti hain (high pressure); Veins mein [RED]Valves[/RED] hote hain taaki blood peeche na bahe.\n• [BLUE]Xylem vs Phloem[/BLUE]: [BLUE]Xylem[/BLUE] water/minerals upar le jaata hai (Transpiration pull, unidirectional). [BLUE]Phloem[/BLUE] food transport karta hai ([BLUE]Translocation[/BLUE] — ATP energy use hoti hai, bidirectional).\n• [BLUE]Nephron[/BLUE]: Kidney ki filtration unit — (1) Glomerular filtration, (2) Selective reabsorption (glucose, amino acids, salts, water), (3) Tubular secretion.",
+        english: "[BLUE]Ch 6: Transport & Excretion[/BLUE]:\n• [BLUE]Double Circulation[/BLUE]: Blood passes through the heart twice per cycle, preventing mixing of oxygenated and deoxygenated blood.\n• [BLUE]Xylem & Phloem[/BLUE]: Xylem transports water upward; Phloem translocates food using ATP.\n• [BLUE]Nephron[/BLUE]: Filtration unit of kidney performing filtration, selective reabsorption, and secretion."
+      },
+
+      // ===== CHAPTER 7: CONTROL AND COORDINATION =====
+      {
+        tags: ["ch 7", "chapter 7", "control", "coordination", "neuron", "synapse", "reflex", "brain", "cerebrum", "cerebellum", "medulla"],
+        hinglish: "Bhai, [BLUE]Ch 7: Neuron, Reflex Arc & Human Brain[/BLUE]:\n• [BLUE]Impulse Pathway[/BLUE]: Dendrite → Cell Body → Axon → Nerve Ending → [BLUE]Synapse[/BLUE] (chemical neurotransmitter release) → Next Neuron.\n• [BLUE]Reflex Arc[/BLUE]: Receptor → Sensory Neuron → Spinal Cord (Relay Neuron) → Motor Neuron → Effector (Muscle).\n• [BLUE]Human Brain ke 3 Parts[/BLUE]:\n  1. [BLUE]Fore-brain (Cerebrum)[/BLUE]: Main thinking part (memory, sight, hearing, hunger).\n  2. [BLUE]Mid-brain[/BLUE]: Involuntary eye/head movements.\n  3. [BLUE]Hind-brain[/BLUE]: [BLUE]Cerebellum[/BLUE] (body posture, balance, bicycle chalana) aur [BLUE]Medulla[/BLUE] (blood pressure, salivation, vomiting).",
+        english: "[BLUE]Ch 7: Nervous System & Brain[/BLUE]:\n• [BLUE]Synapse[/BLUE]: Gap between neurons where electrical signals convert to chemical signals.\n• [BLUE]Reflex Arc[/BLUE]: Rapid involuntary pathway mediated by the spinal cord.\n• [BLUE]Brain Parts[/BLUE]: Cerebrum (thinking), Cerebellum (balance & posture), Medulla (involuntary actions like BP and vomiting)."
+      },
+      {
+        tags: ["hormone", "auxin", "gibberellin", "cytokinin", "abscisic acid", "phototropism", "geotropism", "thyroxin", "goitre", "insulin", "diabetes", "adrenaline"],
+        hinglish: "Dost, [BLUE]Ch 7: Plant & Animal Hormones[/BLUE]:\n• [BLUE]Plant Hormones[/BLUE]: [BLUE]Auxin[/BLUE] (cell elongation & phototropism), [BLUE]Gibberellins[/BLUE] (stem growth), [BLUE]Cytokinins[/BLUE] (cell division), aur [RED]Abscisic Acid (ABA)[/RED] (growth inhibitor — wilting of leaves).\n• [BLUE]Animal Hormones[/BLUE]:\n  • [BLUE]Thyroxin (Thyroid)[/BLUE]: Metabolism control karta hai; Iodine zaroori hai, kami se [RED]Goitre[/RED] hota hai.\n  • [BLUE]Insulin (Pancreas)[/BLUE]: Blood sugar level kam karta hai; kami se [RED]Diabetes[/RED].\n  • [BLUE]Adrenaline (Adrenal)[/BLUE]: Emergency 'Fight or Flight' hormone.\n  • [BLUE]Growth Hormone (Pituitary)[/BLUE]: Body growth control karta hai.",
+        english: "[BLUE]Ch 7: Plant & Animal Hormones[/BLUE]:\n• [BLUE]Plant Hormones[/BLUE]: Auxin (phototropism), Gibberellins (stem growth), Cytokinins (cell division), [RED]Abscisic Acid[/RED] (inhibits growth, wilts leaves).\n• [BLUE]Animal Hormones[/BLUE]: Thyroxin (needs iodine; deficiency = [RED]Goitre[/RED]), Insulin (regulates blood sugar; deficiency = [RED]Diabetes[/RED]), Adrenaline (emergency response)."
+      },
+
+      // ===== CHAPTER 8: HOW DO ORGANISMS REPRODUCE? =====
+      {
+        tags: ["ch 8", "chapter 8", "reproduction", "fission", "budding", "regeneration", "fragmentation", "vegetative", "spore", "plasmodium", "leishmania", "bryophyllum"],
+        hinglish: "Bhai, [BLUE]Ch 8: Asexual Reproduction ke Saare Modes & Examples[/BLUE]:\n• [BLUE]Binary Fission[/BLUE]: Amoeba (any plane), [RED]Leishmania[/RED] (kala-azar causative agent — definite longitudinal plane!).\n• [BLUE]Multiple Fission[/BLUE]: [BLUE]Plasmodium[/BLUE] (malarial parasite).\n• [BLUE]Fragmentation[/BLUE]: Spirogyra.\n• [BLUE]Regeneration[/BLUE]: Planaria, Hydra.\n• [BLUE]Budding[/BLUE]: Hydra aur Yeast.\n• [BLUE]Vegetative Propagation[/BLUE]: Bryophyllum (leaf notches se buds), Rose, Banana.\n• [BLUE]Spore Formation[/BLUE]: Rhizopus (bread mould).",
+        english: "[BLUE]Ch 8: Modes of Asexual Reproduction[/BLUE]:\n• [BLUE]Fission[/BLUE]: Binary (Amoeba, Leishmania); Multiple (Plasmodium).\n• [BLUE]Fragmentation[/BLUE]: Spirogyra. [BLUE]Regeneration[/BLUE]: Planaria, Hydra.\n• [BLUE]Budding[/BLUE]: Hydra, Yeast. [BLUE]Vegetative Propagation[/BLUE]: Bryophyllum. [BLUE]Spore Formation[/BLUE]: Rhizopus."
+      },
+      {
+        tags: ["sexual reproduction", "flower", "pollination", "fertilisation", "ovule", "ovary", "placenta", "fallopian", "contraception", "std"],
+        hinglish: "Dost, [BLUE]Ch 8: Sexual Reproduction in Plants & Humans[/BLUE]:\n• [BLUE]Flower Parts[/BLUE]: Stamen = Anther + Filament (Male); Pistil/Carpel = Stigma + Style + Ovary (Female).\n• [BLUE]Post-Fertilisation[/BLUE]: [BLUE]Ovule → Seed[/BLUE]; [BLUE]Ovary → Fruit[/BLUE].\n• [BLUE]Human Reproduction[/BLUE]: Fertilisation [RED]Fallopian tube (Oviduct)[/RED] mein hota hai aur implantation [BLUE]Uterus[/BLUE] mein. [BLUE]Placenta[/BLUE] mother ke blood se embryo ko glucose aur O₂ deta hai.\n• [BLUE]Contraception[/BLUE]: Barrier (Condoms — STDs aur pregnancy dono rokte hain), Oral pills, Copper-T (IUCD), Surgical (Vasectomy/Tubectomy).",
+        english: "[BLUE]Ch 8: Sexual Reproduction[/BLUE]:\n• [BLUE]Plants[/BLUE]: Ovule becomes [BLUE]seed[/BLUE]; Ovary becomes [BLUE]fruit[/BLUE].\n• [BLUE]Humans[/BLUE]: Fertilisation occurs in the [RED]Fallopian tube[/RED]; [BLUE]Placenta[/BLUE] nourishes the embryo.\n• [BLUE]Contraception[/BLUE]: Condoms, hormonal pills, Copper-T, vasectomy/tubectomy."
+      },
+
+      // ===== CHAPTER 9: HEREDITY AND EVOLUTION =====
+      {
+        tags: ["ch 9", "chapter 9", "heredity", "evolution", "mendel", "monohybrid", "dihybrid", "sex determination", "homologous", "analogous", "fossils"],
+        hinglish: "Bhai, [BLUE]Ch 9: Heredity, Mendel Ratios & Evolution[/BLUE]:\n• [BLUE]Monohybrid Cross (1 trait)[/BLUE]: F₂ Phenotypic ratio = [BLUE]3:1[/BLUE], Genotypic ratio = [BLUE]1:2:1[/BLUE] (1 TT : 2 Tt : 1 tt).\n• [BLUE]Dihybrid Cross (2 traits)[/BLUE]: F₂ Phenotypic ratio = [BLUE]9:3:3:1[/BLUE] (Independent assortment).\n• [BLUE]Sex Determination[/BLUE]: Mother (XX) hamesha X deti hai. Father (XY) se X mile toh Girl (XX), Y mile toh Boy (XY).\n• [BLUE]Homologous vs Analogous[/BLUE]: Homologous organs ka structure same, function different (human arm & bird wing); Analogous ka structure different, function same (bat wing & bird wing).\n• [RED]Exam Tip[/RED]: Acquired traits germ-cell DNA ko change nahi karte, isliye inherit nahi hote!",
+        english: "[BLUE]Ch 9: Heredity & Evolution[/BLUE]:\n• [BLUE]Monohybrid F₂[/BLUE]: Phenotypic [BLUE]3:1[/BLUE], Genotypic [BLUE]1:2:1[/BLUE]. [BLUE]Dihybrid F₂[/BLUE]: [BLUE]9:3:3:1[/BLUE].\n• [BLUE]Sex Determination[/BLUE]: Father's chromosome decides sex (XX = girl, XY = boy).\n• [BLUE]Homologous[/BLUE]: Same structure, different function. [BLUE]Analogous[/BLUE]: Different structure, same function."
+      },
+
+      // ===== CHAPTER 10: LIGHT — REFLECTION & REFRACTION =====
+      {
+        tags: ["ch 10", "chapter 10", "light", "reflection", "refraction", "mirror formula", "lens formula", "magnification", "power of lens", "dioptre", "snell", "refractive index"],
+        hinglish: "Bhai, [BLUE]Ch 10: Light — Saare Laws & Formulas[/BLUE]:\n• [BLUE]Laws of Reflection[/BLUE]: (1) ∠i = ∠r, (2) Incident ray, reflected ray, aur normal ek hi plane mein hote hain.\n• [BLUE]Mirror Formula[/BLUE]: [BLUE]1/v + 1/u = 1/f[/BLUE]  |  Magnification: [BLUE]m = h'/h = -v/u[/BLUE]  |  R = 2f.\n• [BLUE]Snell's Law[/BLUE]: sin i / sin r = constant (n₂₁). Refractive Index [BLUE]n = c / v[/BLUE] (Diamond = [RED]2.42[/RED]).\n• [BLUE]Lens Formula[/BLUE]: [BLUE]1/v - 1/u = 1/f[/BLUE]  |  Magnification: [BLUE]m = h'/h = v/u[/BLUE].\n• [BLUE]Power of Lens[/BLUE]: [BLUE]P = 1/f (in metres)[/BLUE], SI unit [BLUE]Dioptre (D)[/BLUE].\n• [RED]Sign Convention Warning[/RED]: Object distance (u) hamesha negative (-) hota hai! Convex lens ki power (+), Concave ki (-).",
+        english: "[BLUE]Ch 10: Light Laws & Formulas[/BLUE]:\n• [BLUE]Mirror Formula[/BLUE]: 1/v + 1/u = 1/f | m = -v/u.\n• [BLUE]Lens Formula[/BLUE]: 1/v - 1/u = 1/f | m = v/u | [BLUE]Power[/BLUE]: P = 1/f (in meters, unit Dioptre D).\n• [BLUE]Snell's Law[/BLUE]: sin i / sin r = constant; n = c / v.\n• [RED]Sign Rule[/RED]: Object distance (u) is always negative."
+      },
+
+      // ===== CHAPTER 11: THE HUMAN EYE & COLOURFUL WORLD =====
+      {
+        tags: ["ch 11", "chapter 11", "human eye", "myopia", "hypermetropia", "presbyopia", "accommodation", "prism", "dispersion", "tyndall", "scattering", "twinkling"],
+        hinglish: "Dost, [BLUE]Ch 11: Human Eye Defects & Atmospheric Optics[/BLUE]:\n• [BLUE]Power of Accommodation[/BLUE]: Eye lens ki focal length adjust karne ki capacity (Near point = 25 cm, Far point = Infinity).\n• [BLUE]Myopia (Near-sightedness)[/BLUE]: Door ka blur dikhta hai; image retina ke aage banti hai. Correction: [RED]Concave lens[/RED].\n• [BLUE]Hypermetropia (Far-sightedness)[/BLUE]: Paas ka blur dikhta hai; image retina ke peeche banti hai. Correction: [RED]Convex lens[/RED].\n• [BLUE]Presbyopia[/BLUE]: Correction: [RED]Bi-focal lens[/RED].\n• [BLUE]Dispersion & Scattering[/BLUE]: Prism white light ko VIBGYOR mein todta hai (Red bends least, Violet bends most). [BLUE]Tyndall Effect[/BLUE] (blue light scattering) se sky blue dikhta hai; danger signals [RED]Red[/RED] hote hain kyunki red light sabse kam scatter hoti hai.",
+        english: "[BLUE]Ch 11: Human Eye & Colourful World[/BLUE]:\n• [BLUE]Myopia[/BLUE]: Corrected with a [RED]concave lens[/RED].\n• [BLUE]Hypermetropia[/BLUE]: Corrected with a [RED]convex lens[/RED].\n• [BLUE]Presbyopia[/BLUE]: Corrected with a [RED]bi-focal lens[/RED].\n• [BLUE]Dispersion & Scattering[/BLUE]: Red bends least in a prism and scatters least in fog, making it ideal for danger signals."
+      },
+
+      // ===== CHAPTER 12: ELECTRICITY =====
+      {
+        tags: ["ch 12", "chapter 12", "electricity", "ohm", "current", "potential difference", "resistance", "resistivity", "series", "parallel", "joule", "power", "kwh", "kilowatt hour"],
+        hinglish: "Bhai, [BLUE]Ch 12: Electricity ke Saare Laws & Formulas[/BLUE]:\n• [BLUE]Current[/BLUE]: I = Q / t (Ampere A, Ammeter in [RED]Series[/RED]). [BLUE]Potential Difference[/BLUE]: V = W / Q (Volt V, Voltmeter in [RED]Parallel[/RED]).\n• [BLUE]Ohm's Law[/BLUE]: [BLUE]V = I × R[/BLUE] (at constant temperature).\n• [BLUE]Resistance[/BLUE]: [BLUE]R = ρ(l / A)[/BLUE]. Series: Rₛ = R₁ + R₂ + R₃; Parallel: 1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃.\n• [BLUE]Joule's Law of Heating[/BLUE]: [BLUE]H = I²Rt[/BLUE].\n• [BLUE]Electric Power[/BLUE]: [BLUE]P = V×I = I²R = V²/R[/BLUE] (Watt W).\n• [BLUE]Commercial Unit[/BLUE]: 1 kWh (1 Unit) = [RED]3.6 × 10⁶ Joules[/RED].",
+        english: "[BLUE]Ch 12: Electricity Laws & Formulas[/BLUE]:\n• [BLUE]Ohm's Law[/BLUE]: V = I × R | [BLUE]Resistance[/BLUE]: R = ρ(l / A).\n• [BLUE]Joule's Law[/BLUE]: H = I²Rt | [BLUE]Power[/BLUE]: P = VI = I²R = V²/R.\n• [BLUE]Commercial Unit[/BLUE]: 1 kWh = [RED]3.6 × 10⁶ J[/RED]."
+      },
+
+      // ===== CHAPTER 13: MAGNETIC EFFECTS OF ELECTRIC CURRENT =====
+      {
+        tags: ["ch 13", "chapter 13", "magnetic", "solenoid", "electromagnet", "right hand thumb", "fleming", "motor", "generator", "domestic", "fuse", "earth wire"],
+        hinglish: "Bhai, [BLUE]Ch 13: Magnetic Effects & Rules[/BLUE]:\n• [BLUE]Magnetic Field Lines[/BLUE]: North se South jaati hain (closed loops). [RED]Do field lines kabhi intersect nahi kartin[/RED].\n• [BLUE]Right-Hand Thumb Rule[/BLUE]: Thumb = Current, Fingers = Magnetic field direction.\n• [BLUE]Solenoid[/BLUE]: Inside magnetic field uniform (parallel lines) hota hai — isse [BLUE]Electromagnet[/BLUE] banta hai.\n• [BLUE]Fleming's Left-Hand Rule[/BLUE]: Force on conductor (Electric Motor).\n• [BLUE]Fleming's Right-Hand Rule[/BLUE]: Induced current direction (Electric Generator).\n• [RED]Domestic Safety[/RED]: Live (Red), Neutral (Black), Earth (Green). Fuse hamesha [RED]Live wire ke saath Series[/RED] mein lagta hai.",
+        english: "[BLUE]Ch 13: Magnetic Effects of Current[/BLUE]:\n• [BLUE]Field Lines[/BLUE]: Closed loops from N to S outside magnet; [RED]never intersect[/RED].\n• [BLUE]Fleming's Left-Hand Rule[/BLUE]: Force direction (Motor). [BLUE]Right-Hand Rule[/BLUE]: Induced current (Generator).\n• [RED]Wiring[/RED]: Live (Red), Neutral (Black), Earth (Green); fuse is connected in series with the live wire."
+      },
+
+      // ===== CHAPTER 14: SOURCES OF ENERGY =====
+      {
+        tags: ["ch 14", "chapter 14", "energy", "biogas", "solar", "wind", "nuclear", "fission", "fusion", "geothermal", "thermal", "hydro"],
+        hinglish: "Dost, [BLUE]Ch 14: Sources of Energy[/BLUE] ke point-to-point highlights:\n• [BLUE]Ideal Fuel[/BLUE]: High calorific value, proper ignition temperature, smoke-free, easy storage.\n• [BLUE]Biogas[/BLUE]: Anaerobic bacteria cow dung aur plant waste ko decompose karke [BLUE]75% Methane[/BLUE] banate hain; bachi slurry badhiya khaad banti hai.\n• [BLUE]Solar Cell[/BLUE]: [BLUE]Silicon[/BLUE] se banta hai aur solar energy ko direct electricity mein badalta hai.\n• [BLUE]Wind Energy[/BLUE]: Windmill chalane ke liye minimum wind speed [RED]15 km/h[/RED] honi chahiye.\n• [BLUE]Nuclear Fission vs Fusion[/BLUE]: Heavy nucleus (Uranium-235) todna = Fission (Power plants); Light nuclei (Hydrogen) jodna = Fusion (Sun).",
+        english: "[BLUE]Ch 14: Sources of Energy[/BLUE]:\n• [BLUE]Biogas[/BLUE]: Contains up to 75% methane; burns without smoke.\n• [BLUE]Solar Cell[/BLUE]: Made of silicon; converts sunlight directly into electricity.\n• [BLUE]Wind Speed[/BLUE]: Must exceed [RED]15 km/h[/RED] to operate wind turbines.\n• [BLUE]Nuclear[/BLUE]: Fission splits heavy nuclei (U-235); Fusion joins light nuclei (Hydrogen in the Sun)."
+      }
+    ];
+
+    // Step-by-Step Math & Physics Auto-Solver
+    function solveStepByStep(input) {
+      const text = input.toLowerCase().trim();
+
+      // Auto Ohm's Law (e.g., "I=2 R=5" or "V=220 R=11")
+      const iM = text.match(/\bi\s*=\s*(-?\d+(\.\d+)?)/);
+      const rM = text.match(/\br\s*=\s*(-?\d+(\.\d+)?)/);
+      const vM = text.match(/\bv\s*=\s*(-?\d+(\.\d+)?)/);
+
+      if (iM && rM && !vM && (text.includes("ohm") || text.includes("voltage") || text.includes("find v"))) {
+        const I = parseFloat(iM[1]), R = parseFloat(rM[1]);
+        const V = Number((I * R).toFixed(4));
+        return {
+          ans: `${V} V`,
+          steps: [
+            `Step 1 (Given): Current I = ${I} A, Resistance R = ${R} Ω`,
+            `Step 2 (Ohm's Law): V = I × R`,
+            `Step 3 (Answer): V = ${I} × ${R} = ${V} Volts`
+          ]
+        };
+      }
+
+      if (vM && rM && !iM && (text.includes("ohm") || text.includes("current") || text.includes("find i"))) {
+        const V = parseFloat(vM[1]), R = parseFloat(rM[1]);
+        if (R === 0) return null;
+        const I = Number((V / R).toFixed(4));
+        return {
+          ans: `${I} A`,
+          steps: [
+            `Step 1 (Given): Voltage V = ${V} V, Resistance R = ${R} Ω`,
+            `Step 2 (Ohm's Law): I = V / R`,
+            `Step 3 (Answer): I = ${V} / ${R} = ${I} Amperes`
+          ]
+        };
+      }
+
+      // Safe BODMAS Math Calculator
+      let expr = text
+        .replace(/calculate|solve|find|what is|value of|step by step|=/g, "")
+        .replace(/×/g, "*")
+        .replace(/÷/g, "/")
+        .trim();
+
+      if (!/^[0-9+\-*/().\s]+$/.test(expr) || !/[0-9]/.test(expr) || !/[+\-*/]/.test(expr)) {
+        return null;
+      }
+
+      try {
+        const steps = [];
+        const clean = expr.replace(/\s+/g, "");
+        steps.push(`Step 1 (Given Expression): ${clean}`);
+        let pos = 0;
+
+        function parseExpr() {
+          let v = parseTerm();
+          while (pos < clean.length && (clean[pos] === "+" || clean[pos] === "-")) {
+            const op = clean[pos++];
+            const r = parseTerm();
+            const prev = v;
+            v = op === "+" ? v + r : v - r;
+            steps.push(`Step ${steps.length + 1} (${op === "+" ? "Add" : "Subtract"}): ${prev} ${op} ${r} = ${Number(v.toFixed(6))}`);
+          }
+          return v;
+        }
+
+        function parseTerm() {
+          let v = parseFactor();
+          while (pos < clean.length && (clean[pos] === "*" || clean[pos] === "/")) {
+            const op = clean[pos++];
+            const r = parseFactor();
+            if (op === "/" && r === 0) throw new Error("Zero division");
+            const prev = v;
+            v = op === "*" ? v * r : v / r;
+            steps.push(`Step ${steps.length + 1} (${op === "*" ? "Multiply" : "Divide"}): ${prev} ${op} ${r} = ${Number(v.toFixed(6))}`);
+          }
+          return v;
+        }
+
+        function parseFactor() {
+          if (clean[pos] === "(") {
+            pos++;
+            const v = parseExpr();
+            if (clean[pos] !== ")") throw new Error("Unclosed bracket");
+            pos++;
+            return v;
+          }
+          if (clean[pos] === "-") { pos++; return -parseFactor(); }
+          const start = pos;
+          while (pos < clean.length && /[0-9.]/.test(clean[pos])) pos++;
+          if (start === pos) throw new Error("Invalid number");
+          return parseFloat(clean.slice(start, pos));
+        }
+
+        const ans = Number(parseExpr().toFixed(6));
+        if (pos !== clean.length) return null;
+        steps.push(`Final Answer = ${ans}`);
+        return { steps, ans };
+      } catch {
+        return null;
+      }
+    }
+
+    function searchCh6To14(query) {
+      const q = query.toLowerCase();
+      let best = null;
+      let topScore = 0;
+
+      for (const entry of CHAPTERS_6_TO_14) {
+        let score = 0;
+        for (const tag of entry.tags) {
+          if (q.includes(tag)) score += tag.length;
+        }
+        if (score > topScore) {
+          topScore = score;
+          best = entry;
+        }
+      }
+
+      if (best) {
+        return config.lang === "english" ? best.english : best.hinglish;
+      }
+
+      return config.lang === "english"
+        ? "Ask any law, definition, or formula from [BLUE]Chapters 6 to 14[/BLUE] (Life Processes, Control, Reproduction, Heredity, Light, Human Eye, Electricity, Magnetic Effects, Energy)—or enter a math expression like [RED]45 * 12 / 3[/RED]!"
+        : "Bhai, [BLUE]Chapter 6 se 14[/BLUE] ka koi bhi law, definition, diagram concept ya formula pooch (jaise Photosynthesis, Reflex Arc, Mendel Ratios, Mirror/Lens Formula, Ohm's Law, Fleming Rules)—ya koi math calculation likh jaise [RED]45 * 12 / 3[/RED]!";
+    }
+
+    function renderUser(text) {
+      const feed = document.getElementById("chatFeed");
+      const div = document.createElement("div");
+      div.className = "msg user";
+      div.textContent = text;
+      feed.appendChild(div);
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    }
+
+    function renderBot(rawText, steps = null) {
+      const feed = document.getElementById("chatFeed");
+      const div = document.createElement("div");
+      div.className = "msg bot";
+      const cleanSpeech = rawText.replace(/\[BLUE\]|\[\/BLUE\]|\[RED\]|\[\/RED\]/gi, "");
+
+      let stepHTML = "";
+      if (steps && steps.length) {
+        stepHTML = `<div class="step-box">${steps.map(s => `<div class="step-line">${s}</div>`).join("")}</div>`;
+      }
+
+      div.innerHTML = `
+        <div class="msg-top">
+          <span>⚡ JARVIS SCIENCE</span>
+          <button class="audio-btn" data-speech="${cleanSpeech.replace(/"/g, "&quot;")}" onclick="speakOut(this.dataset.speech)">🔊 Suno</button>
+        </div>
+        <div>${highlightText(rawText)}</div>
+        ${stepHTML}
+      `;
+      feed.appendChild(div);
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+
+      if (config.speak === "on") speakOut(cleanSpeech);
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById("queryInput");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      renderUser(text);
+
+      // 1. Step-by-step Calculator
+      const calcRes = solveStepByStep(text);
+      if (calcRes) {
+        const msg = config.lang === "english"
+          ? `Here is the [BLUE]step-by-step solution[/BLUE]. Final Answer = [RED]${calcRes.ans}[/RED]`
+          : `Yeh le dost, poora [BLUE]step-by-step calculation[/BLUE]! Final Answer = [RED]${calcRes.ans}[/RED]`;
+        renderBot(msg, calcRes.steps);
+        return;
+      }
+
+      // 2. Optional Online Gemini AI with Offline Ch 6-14 Fallback
+      try {
+        if (config.mode === "gemini" && config.key) {
+          const sys = `You are JARVIS SCIENCE for Class 10 (Chapters 6 to 14). Reply in ${config.lang === "hinglish" ? "friendly Indian Hinglish" : config.lang}. Wrap key definitions/laws/formulas in [BLUE]...[/BLUE] and exam warnings/exceptions in [RED]...[/RED].`;
+          const r = await fetch(`https://googleapis.com{encodeURIComponent(config.key)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: `${sys}\nQuestion: ${text}` }] }] })
+          });
+          const data = await r.json();
+          const out = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (out) { renderBot(out); return; }
+        }
+      } catch {}
+
+      renderBot(searchCh6To14(text));
+    }
+
+    function askPreset(q) {
+      document.getElementById("queryInput").value = q;
+      sendMessage();
+    }
+
+    // Tool Panel Dynamic Fields
+    function updateSolverFields() {
+      const mode = document.getElementById("solverMode").value;
+      const box = document.getElementById("solverInputs");
+      if (mode === "math") {
+        box.innerHTML = `<div class="field"><label>Math Expression</label><input id="mathExpr" placeholder="e.g. (45 * 4) + 60 / 3"></div>`;
+      } else if (mode === "ohm") {
+        box.innerHTML = `
+          <div class="field"><label>Current I (in Amperes)</label><input type="number" id="ohmI" placeholder="e.g. 2.5"></div>
+          <div class="field"><label>Resistance R (in Ohms Ω)</label><input type="number" id="ohmR" placeholder="e.g. 10"></div>`;
+      } else if (mode === "lens") {
+        box.innerHTML = `
+          <div class="field"><label>Object Distance u (cm, usually negative e.g. -20)</label><input type="number" id="optU" placeholder="-20"></div>
+          <div class="field"><label>Image Distance v (cm, e.g. 30)</label><input type="number" id="optV" placeholder="30"></div>
+          <div class="field"><label>Type</label><select id="optType"><option value="lens">Lens (1/f = 1/v - 1/u)</option><option value="mirror">Mirror (1/f = 1/v + 1/u)</option></select></div>`;
+      } else if (mode === "power") {
+        box.innerHTML = `
+          <div class="field"><label>Voltage V (Volts)</label><input type="number" id="pwrV" placeholder="220"></div>
+          <div class="field"><label>Current I (Amperes)</label><input type="number" id="pwrI" placeholder="5"></div>
+          <div class="field"><label>Time t (Seconds)</label><input type="number" id="pwrT" placeholder="60"></div>`;
+      }
+    }
+
+    function executeTool() {
+      const mode = document.getElementById("solverMode").value;
+      toggleModal("toolModal", false);
+
+      if (mode === "math") {
+        const expr = document.getElementById("mathExpr").value.trim();
+        if (expr) askPreset(expr);
+      } else if (mode === "ohm") {
+        const I = parseFloat(document.getElementById("ohmI").value);
+        const R = parseFloat(document.getElementById("ohmR").value);
+        if (isNaN(I) || isNaN(R)) return;
+        const V = Number((I * R).toFixed(4));
+        renderUser(`Calculate Voltage using Ohm's Law: I = ${I} A, R = ${R} Ω`);
+        renderBot(`Bhai, [BLUE]Ohm's Law (V = I × R)[/BLUE] ke hisaab se Voltage hai [RED]${V} Volts[/RED]:`, [
+          `Step 1 (Formula): V = I × R`,
+          `Step 2 (Substitute Values): V = ${I} A × ${R} Ω`,
+          `Step 3 (Final Answer): V = ${V} V`
+        ]);
+      } else if (mode === "lens") {
+        const u = parseFloat(document.getElementById("optU").value);
+        const v = parseFloat(document.getElementById("optV").value);
+        const type = document.getElementById("optType").value;
+        if (isNaN(u) || isNaN(v) || u === 0 || v === 0) return;
+        const invF = type === "lens" ? (1 / v - 1 / u) : (1 / v + 1 / u);
+        const f = invF === 0 ? "Infinity" : Number((1 / invF).toFixed(4));
+        renderUser(`Find Focal Length (${type}): u = ${u} cm, v = ${v} cm`);
+        renderBot(`[BLUE]${type === "lens" ? "Lens Formula" : "Mirror Formula"}[/BLUE] se Focal Length (f) = [RED]${f} cm[/RED]:`, [
+          `Step 1 (Formula): 1/f = ${type === "lens" ? "1/v - 1/u" : "1/v + 1/u"}`,
+          `Step 2 (Put Values): 1/f = 1/(${v}) ${type === "lens" ? "-" : "+"} 1/(${u}) = ${Number(invF.toFixed(6))}`,
+          `Step 3 (Reciprocal): f = ${f} cm`
+        ]);
+      } else if (mode === "power") {
+        const V = parseFloat(document.getElementById("pwrV").value);
+        const I = parseFloat(document.getElementById("pwrI").value);
+        const t = parseFloat(document.getElementById("pwrT").value) || 1;
+        if (isNaN(V) || isNaN(I)) return;
+        const P = Number((V * I).toFixed(4));
+        const H = Number((P * t).toFixed(4));
+        renderUser(`Calculate Electric Power & Heat: V = ${V} V, I = ${I} A, t = ${t} s`);
+        renderBot(`[BLUE]Electric Power (P = V×I)[/BLUE] = [RED]${P} W[/RED] aur [BLUE]Heat (H = V×I×t)[/BLUE] = [RED]${H} Joules[/RED]:`, [
+          `Step 1 (Power Formula): P = V × I = ${V} × ${I} = ${P} Watts`,
+          `Step 2 (Joule's Heat Formula): H = P × t = ${P} × ${t} = ${H} Joules`
+        ]);
+      }
+    }
+
+    function speakOut(text) {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = config.lang === "english" ? "en-IN" : "hi-IN";
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    function listenVoice() {
+      try {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { renderBot("Bhai, is browser mein voice mic support nahi hai."); return; }
+        const rec = new SR();
+        rec.lang = config.lang === "english" ? "en-IN" : "hi-IN";
+        const btn = document.getElementById("micBtn");
+        btn.textContent = "🔴";
+        rec.onresult = (e) => {
+          document.getElementById("queryInput").value = e.results[0][0].transcript;
+          btn.textContent = "🎤";
+          sendMessage();
+        };
+        rec.onerror = rec.onend = () => { btn.textContent = "🎤"; };
+        rec.start();
+      } catch {}
+    }
+
+    function welcome() {
+      renderBot(
+        "Hello dost! Main hoon [BLUE]JARVIS SCIENCE (Chapters 6 to 14)[/BLUE].\n" +
+        "• Upar kisi bhi chapter chip par click kar ya neeche bold searchbar mein apna sawal pooch!\n" +
+        "• [BLUE]Blue = Key Law / Definition / Formula[/BLUE] aur [RED]Red = Exam Warning / Trap[/RED] highlight milega."
+      );
+    }
+
+    welcome();
+  </script>
+</body>
+</html>
 
