@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jarvis Science AI • NCERT Class 10 (Hindi & English)</title>
+  <style>
+    /* ==========================================================================
+       1. GOLDEN-BROWN & ROYAL HIGHLIGHT THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-page: #fbf4e6;
+      --bg-surface: #fffdf8;
+      --bg-card: #ffffff;
+      --brown-deep: #3b200a;
+      --brown-rich: #5e3412;
+      --brown-warm: #854d1e;
+      --gold-dark: #b57618;
+      --gold-main: #d99b26;
+      --gold-bright: #f7c348;
+      --gold-pale: #faeccd;
+      --gold-tint: #fdf7eb;
+      --text-dark: #241305;
+      --text-muted: #6b4423;
+      --red-ink: #b91c1c;
+      --red-bg: #fee2e2;
+      --red-border: #f87171;
+      --blue-ink: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --blue-border: #60a5fa;
+      --green-ink: #15803d;
+      --green-bg: #dcfce7;
+      --shadow-hard: 0 4px 14px rgba(59, 32, 10, 0.22);
+      --shadow-soft: 0 2px 8px rgba(59, 32, 10, 0.10);
+    }
+
+    /* ==========================================================================
+       2. GLOBAL RESET & CRASH-PROOF VIEWPORT LAYOUT
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      overflow: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border-left: 2px solid var(--gold-dark);
+      border-right: 2px solid var(--gold-dark);
+      box-shadow: var(--shadow-hard);
+    }
+
+    /* ==========================================================================
+       3. TOP HEADER & BOLD HIGHLIGHTED SEARCH PANEL
+       ========================================================================== */
+    .top-header {
+      background: linear-gradient(135deg, var(--brown-deep) 0%, var(--brown-rich) 60%, var(--brown-warm) 100%);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-bottom: 4px solid var(--gold-bright);
+      box-shadow: var(--shadow-soft);
+      z-index: 20;
+    }
+
+    .brand-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .brand-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .jarvis-orb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff3c4, var(--gold-bright) 55%, var(--gold-dark));
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 12px rgba(247, 195, 72, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--brown-deep);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title-group h1 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: var(--gold-bright);
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: #f9e6be;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-status {
+      background: var(--gold-bright);
+      color: var(--brown-deep);
+      font-weight: 900;
+      font-size: 0.7rem;
+      padding: 4px 9px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .btn-voice-stop {
+      background: var(--red-ink);
+      color: #ffffff;
+      border: 1.5px solid #fecaca;
+      padding: 4px 9px;
+      border-radius: 16px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* BOLD HIGHLIGHTED SEARCH PANEL */
+    .search-box-highlight {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-pale);
+      border: 3px solid var(--gold-bright);
+      border-radius: 12px;
+      padding: 6px 8px;
+      box-shadow: 0 0 0 2px rgba(59, 32, 10, 0.35);
+    }
+
+    .search-label {
+      background: var(--brown-deep);
+      color: var(--gold-bright);
+      font-weight: 900;
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .search-box-highlight input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--brown-deep);
+      font-size: 0.95rem;
+      font-weight: 800;
+      outline: none;
+      min-width: 80px;
+    }
+
+    .search-box-highlight input::placeholder {
+      color: #7c4d25;
+      font-weight: 700;
+    }
+
+    .btn-search-go {
+      background: linear-gradient(180deg, var(--brown-rich), var(--brown-deep));
+      color: var(--gold-bright);
+      border: 2px solid var(--gold-dark);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-search-go:active {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================================================
+       4. CHAPTER & LANGUAGE FILTER RIBBON
+       ========================================================================== */
+    .filter-ribbon {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--gold-pale);
+      border-bottom: 2px solid var(--gold-dark);
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .filter-ribbon::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .filter-ribbon::-webkit-scrollbar-thumb {
+      background: var(--gold-dark);
+      border-radius: 4px;
+    }
+
+    .lang-toggle-btn {
+      background: var(--brown-deep);
+      color: var(--gold-bright);
+      border: 2px solid var(--gold-bright);
+      padding: 5px 11px;
+      border-radius: 18px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .chap-pill {
+      background: #ffffff;
+      color: var(--brown-deep);
+      border: 1.5px solid var(--gold-dark);
+      padding: 5px 11px;
+      border-radius: 18px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .chap-pill:hover, .chap-pill.active {
+      background: var(--gold-main);
+      color: #ffffff;
+      border-color: var(--brown-deep);
+    }
+
+    /* ==========================================================================
+       5. CHAT STREAM & RED / BLUE HIGHLIGHT CARDS
+       ========================================================================== */
+    #chat-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background-image: radial-gradient(rgba(181, 118, 24, 0.08) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .msg-bubble {
+      max-width: 92%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      line-height: 1.6;
+      font-size: 0.96rem;
+      box-shadow: var(--shadow-soft);
+      word-wrap: break-word;
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: var(--bg-card);
+      border-left: 6px solid var(--gold-main);
+      border-top: 1.5px solid #e6cfa3;
+      border-right: 1.5px solid #e6cfa3;
+      border-bottom: 1.5px solid #e6cfa3;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--brown-deep), var(--brown-rich));
+      color: #fff9ed;
+      border-right: 6px solid var(--gold-bright);
+      font-weight: 600;
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 2px solid var(--gold-bright);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .card-heading {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--brown-deep);
+    }
+
+    .speak-msg-btn {
+      background: var(--gold-pale);
+      color: var(--brown-deep);
+      border: 1.5px solid var(--gold-dark);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .speak-msg-btn:hover {
+      background: var(--gold-bright);
+    }
+
+    /* MANDATORY RED & BLUE HIGHLIGHTING */
+    .hl-red {
+      color: var(--red-ink);
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+      display: inline-block;
+      margin: 1px 0;
+    }
+
+    .hl-blue {
+      color: var(--blue-ink);
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+      display: inline-block;
+      margin: 1px 0;
+    }
+
+    .hindi-note {
+      display: block;
+      margin-top: 4px;
+      padding: 5px 8px;
+      background: var(--gold-tint);
+      border-left: 3px solid var(--brown-warm);
+      color: var(--brown-deep);
+      font-size: 0.91rem;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .sci-list {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .sci-list li {
+      margin-bottom: 10px;
+    }
+
+    /* ==========================================================================
+       6. BOTTOM INPUT & BOLD SETTINGS / TOOLS TRIGGER BAR
+       ========================================================================== */
+    .bottom-dock {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--gold-pale);
+      border-top: 3px solid var(--gold-dark);
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .bottom-dock input {
+      flex: 1;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 2.5px solid var(--brown-rich);
+      background: #ffffff;
+      color: var(--text-dark);
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .bottom-dock input:focus {
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 3px rgba(217, 155, 38, 0.28);
+    }
+
+    .btn-ask {
+      background: var(--brown-deep);
+      color: var(--gold-bright);
+      border: 2.5px solid var(--gold-bright);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-settings-highlight {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold-main));
+      color: var(--brown-deep);
+      border: 2.5px solid var(--brown-deep);
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(59, 32, 10, 0.25);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       7. BOLD & HIGHLIGHTED SETTINGS + CALCULATOR + FORMULA TOOLS DRAWER
+       ========================================================================== */
+    #settings-tools-drawer {
+      display: none;
+      position: fixed;
+      bottom: 72px;
+      right: 14px;
+      width: 350px;
+      max-width: 94vw;
+      background: var(--bg-surface);
+      border: 4px solid var(--gold-bright);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(36, 19, 5, 0.45);
+      z-index: 100;
+      overflow: hidden;
+    }
+
+    .drawer-titlebar {
+      background: linear-gradient(90deg, var(--brown-deep), var(--brown-rich));
+      color: var(--gold-bright);
+      padding: 11px 14px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--gold-bright);
+      letter-spacing: 0.4px;
+    }
+
+    .drawer-close {
+      background: var(--red-ink);
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .drawer-scroll {
+      padding: 12px;
+      max-height: 74vh;
+      overflow-y: auto;
+    }
+
+    .tool-box {
+      background: var(--gold-pale);
+      border: 2.5px solid var(--gold-dark);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tool-box-title {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--brown-deep);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      border-bottom: 1.5px solid var(--gold-dark);
+      padding-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* CALCULATOR GRID */
+    #calc-screen {
+      width: 100%;
+      padding: 9px 10px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      text-align: right;
+      border: 2.5px solid var(--brown-deep);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--brown-deep);
+      margin-bottom: 8px;
+    }
+
+    .calc-keypad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .c-key {
+      padding: 10px 4px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      border-radius: 7px;
+      border: 1.5px solid var(--brown-warm);
+      background: #ffffff;
+      color: var(--brown-deep);
+      cursor: pointer;
+    }
+
+    .c-key:active {
+      background: var(--gold-pale);
+    }
+
+    .c-key.op {
+      background: var(--gold-main);
+      color: #ffffff;
+    }
+
+    .c-key.danger {
+      background: var(--red-ink);
+      color: #ffffff;
+    }
+
+    .c-key.equals {
+      background: var(--brown-deep);
+      color: var(--gold-bright);
+      grid-column: span 2;
+    }
+
+    /* FORMULA SOLVER INPUTS */
+    .solver-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .solver-row input, .solver-row select {
+      flex: 1;
+      padding: 6px 8px;
+      border: 1.5px solid var(--brown-rich);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #ffffff;
+    }
+
+    .ctrl-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--brown-deep);
+    }
+
+    .action-chip {
+      background: var(--brown-deep);
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold-bright);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- TOP HEADER WITH BOLD HIGHLIGHTED SEARCH PANEL -->
+  <header class="top-header">
+    <div class="brand-bar">
+      <div class="brand-title-group">
+        <div class="jarvis-orb">JS</div>
+        <div>
+          <h1>JARVIS SCIENCE AI</h1>
+          <div class="brand-sub">NCERT Class 10 • Hindi &amp; English Indian Voice</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="pill-status">100% Offline</span>
+        <button class="btn-voice-stop" onclick="stopSpeaking()" title="Stop Jarvis Voice">Stop Voice</button>
+      </div>
+    </div>
+
+    <div class="search-box-highlight">
+      <span class="search-label">SEARCH</span>
+      <input type="text" id="global-search" placeholder="Search chapter, formula, reaction, or law (English / Hindi)..." onkeypress="if(event.key==='Enter') executeSearch()" />
+      <button class="btn-search-go" onclick="executeSearch()">FIND</button>
+    </div>
+  </header>
+
+  <!-- QUICK CHAPTER & LANGUAGE RIBBON -->
+  <nav class="filter-ribbon" id="chapter-ribbon">
+    <button class="lang-toggle-btn" id="lang-mode-btn" onclick="cycleLanguageMode()">Voice: Hindi + English</button>
+  </nav>
+
+  <!-- MAIN CHAT STREAM -->
+  <main id="chat-stream"></main>
+
+  <!-- BOLD & HIGHLIGHTED SETTINGS + TOOLS DRAWER -->
+  <aside id="settings-tools-drawer">
+    <div class="drawer-titlebar">
+      <span>SETTINGS &amp; SCIENCE TOOLS</span>
+      <button class="drawer-close" onclick="toggleDrawer()">X</button>
+    </div>
+    <div class="drawer-scroll">
+
+      <!-- 1. JARVIS INDIAN VOICE SETTINGS -->
+      <div class="tool-box">
+        <div class="tool-box-title">
+          <span>Jarvis Voice (Indian Accent)</span>
+          <button class="action-chip" onclick="greetJarvis()">Test Namaste</button>
+        </div>
+        <div class="ctrl-row">
+          <span>Auto-Speak Replies:</span>
+          <button class="action-chip" id="autospeak-btn" onclick="toggleAutoSpeak()">ON</button>
+        </div>
+        <div class="ctrl-row">
+          <span>Speech Accent:</span>
+          <select id="voice-accent-select" onchange="updateAccent()" style="padding:4px 6px; border-radius:6px; font-weight:800;">
+            <option value="both">Both (Hindi + Indian English)</option>
+            <option value="en-IN">Indian English (en-IN)</option>
+            <option value="hi-IN">Hindi (hi-IN)</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <span>Voice Speed:</span>
+          <div>
+            <button class="action-chip" onclick="setRate(0.85)">Slow</button>
+            <button class="action-chip" onclick="setRate(1.0)">Normal</button>
+            <button class="action-chip" onclick="setRate(1.15)">Fast</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MATH & SCIENCE CALCULATOR (+, -, *, /, x², √) -->
+      <div class="tool-box">
+        <div class="tool-box-title">
+          <span>Math &amp; Science Calculator</span>
+          <span>+ − × ÷</span>
+        </div>
+        <input type="text" id="calc-screen" placeholder="0" readonly />
+        <div class="calc-keypad">
+          <button class="c-key danger" onclick="calcClear()">C</button>
+          <button class="c-key op" onclick="calcBack()">DEL</button>
+          <button class="c-key op" onclick="calcInsert('**2')">x²</button>
+          <button class="c-key op" onclick="calcInsert('/')">÷</button>
+
+          <button class="c-key" onclick="calcInsert('7')">7</button>
+          <button class="c-key" onclick="calcInsert('8')">8</button>
+          <button class="c-key" onclick="calcInsert('9')">9</button>
+          <button class="c-key op" onclick="calcInsert('*')">×</button>
+
+          <button class="c-key" onclick="calcInsert('4')">4</button>
+          <button class="c-key" onclick="calcInsert('5')">5</button>
+          <button class="c-key" onclick="calcInsert('6')">6</button>
+          <button class="c-key op" onclick="calcInsert('-')">−</button>
+
+          <button class="c-key" onclick="calcInsert('1')">1</button>
+          <button class="c-key" onclick="calcInsert('2')">2</button>
+          <button class="c-key" onclick="calcInsert('3')">3</button>
+          <button class="c-key op" onclick="calcInsert('+')">+</button>
+
+          <button class="c-key" onclick="calcInsert('0')">0</button>
+          <button class="c-key" onclick="calcInsert('.')">.</button>
+          <button class="c-key equals" onclick="calcEvaluate()">=</button>
+        </div>
+      </div>
+
+      <!-- 3. PHYSICS NUMERICAL FORMULA SOLVER -->
+      <div class="tool-box">
+        <div class="tool-box-title">
+          <span>Physics Formula Solver</span>
+          <span>Step-by-Step</span>
+        </div>
+        <div class="solver-row">
+          <select id="formula-type" onchange="updateSolverPlaceholders()">
+            <option value="ohm">Ohm's Law (V = I × R)</option>
+            <option value="power">Electric Power (P = V × I)</option>
+            <option value="mirror">Mirror Focal Length (1/f = 1/v + 1/u)</option>
+            <option value="lens">Lens Focal Length (1/f = 1/v - 1/u)</option>
+          </select>
+        </div>
+        <div class="solver-row">
+          <input type="number" id="val-a" placeholder="Current I (Ampere)" />
+          <input type="number" id="val-b" placeholder="Resistance R (Ohm)" />
+        </div>
+        <button class="action-chip" style="width:100%; padding:7px;" onclick="solvePhysicsFormula()">Calculate &amp; Explain in Chat</button>
+      </div>
+
+      <!-- 4. DISPLAY & SYLLABUS CONTROLS -->
+      <div class="tool-box">
+        <div class="tool-box-title">
+          <span>Display &amp; Book Controls</span>
+        </div>
+        <div class="ctrl-row">
+          <span>Font Size:</span>
+          <div>
+            <button class="action-chip" onclick="adjustFontSize(-1)">A-</button>
+            <button class="action-chip" onclick="adjustFontSize(1)">A+</button>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span>Full 13-Chapter Index:</span>
+          <button class="action-chip" onclick="listAllChapters()">Show Index</button>
+        </div>
+        <div class="ctrl-row">
+          <span>Clear Chat Screen:</span>
+          <button class="action-chip" onclick="clearConversation()">Reset Chat</button>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- BOTTOM USER QUERY DOCK -->
+  <footer class="bottom-dock">
+    <input type="text" id="chat-input" placeholder="Ask Jarvis Science in English or Hindi, or type 45*12..." onkeypress="if(event.key==='Enter') handleUserSubmit()" />
+    <button class="btn-ask" onclick="handleUserSubmit()">ASK</button>
+    <button class="btn-settings-highlight" onclick="toggleDrawer()">⚙ SETTINGS &amp; TOOLS</button>
+  </footer>
+</div>
+
+<script>
+  /* ============================================================================
+     1. COMPLETE RATIONALISED NCERT CLASS 10 SCIENCE BOOK (BILINGUAL: EN + HI)
+     ============================================================================ */
+  const SCIENCE_SYLLABUS = [
+    {
+      chapter: 1,
+      subject: "Chemistry",
+      title: "Chapter 1: Chemical Reactions and Equations",
+      hindiTitle: "अध्याय 1: रासायनिक अभिक्रियाएँ एवं समीकरण",
+      keywords: ["chemical", "reaction", "equation", "oxidation", "reduction", "redox", "combination", "decomposition", "displacement", "corrosion", "rancidity", "rasayanik", "abhikriya"],
+      speechText: "Namaste! Chapter 1 is Chemical Reactions and Equations. A balanced chemical equation obeys the Law of Conservation of Mass. Oxidation is gain of oxygen, and reduction is loss of oxygen. रासायनिक समीकरण में द्रव्यमान संरक्षण के नियम का पालन होता है।",
+      html: `
+        <ul class="sci-list">
+          <li>
+            <span class="hl-blue">Balanced Chemical Equation:</span> Number of atoms of each element remains equal on both sides according to the <span class="hl-red">Law of Conservation of Mass</span>.
+            <span class="hindi-note"><b>हिंदी:</b> द्रव्यमान संरक्षण के नियम के अनुसार अभिकारक और उत्पाद दोनों तरफ परमाणुओं की संख्या समान होनी चाहिए।</span>
+          </li>
+          <li>
+            <span class="hl-blue">Combination &amp; Exothermic Reaction:</span> Two or more reactants combine to form a single product with heat release: <span class="hl-red">CaO(s) + H₂O(l) → Ca(OH)₂(aq) + Heat</span>.
+            <span class="hindi-note"><b>संयोजन अभिक्रिया:</b> बिना बुझा चूना (CaO) जल से अभिक्रिया कर बुझा हुआ चूना और ऊष्मा बनाता है।</span>
+          </li>
+          <li>
+            <span class="hl-blue">Decomposition Reaction:</span> Single compound breaks down using heat, light, or electricity: <span class="hl-red">2AgCl(s) → 2Ag(s) + Cl₂(g)</span> (Photolytic decomposition in sunlight).
+            <span class="hindi-note"><b>वियोजन अभिक्रिया:</b> सूर्य के प्रकाश में सिल्वर क्लोराइड धूसर (grey) रंग के सिल्वर में टूट जाता है।</span>
+          </li>
+          <li>
+            <span class="hl-blue">Displacement &amp; Double Displacement:</span> More reactive metal displaces less reactive metal: <span class="hl-red">Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s)</span>. Exchange of ions forms an insoluble <span class="hl-red">precipitate</span>.
+          </li>
+          <li>
+            <span class="hl-blue">Redox, Corrosion &amp; Rancidity:</span> <span class="hl-red">Oxidation</span> = gain of oxygen / loss of hydrogen; <span class="hl-red">Reduction</span> = loss of oxygen / gain of hydrogen. Chips packets are flushed with <span class="hl-red">Nitrogen (N₂)</span> to prevent rancidity.
+          </li>
+        </ul>
+      `
+    },
+    {
+      chapter: 2,
+      subject: "Chemistry",
+      title: "Chapter 2: Acids, Bases and Salts",
+      hindiTitle: "अध्याय 2: अम्ल, क्षारक एवं लवण",
+      keywords: ["acid", "base", "salt", "ph", "neutralisation", "baking soda", "washing soda", "plaster of paris", "pop", "bleaching powder", "gypsum", "amla", "kshar"],
+      speechText: "Chapter 2 is Acids, Bases and Salts. Acids produce hydrogen ions in water with pH less than 7, while bases produce hydroxide ions with pH greater than 7. Plaster of Paris is calcium sulphate hemihydrate. अम्ल का pH मान 7 से कम और क्षारक का 7 से अधिक होता है।",
+      html: `
+        <ul class="sci-list">
+          <li>
+            <span class="hl-blue">pH Scale (0 to 14):</span> Acids release <span class="hl-red">H⁺(aq)</span> ions (<span class="hl-red">pH &lt; 7</span>); Bases release <span class="hl-red">OH⁻(aq)</span> ions (<span class="hl-red">pH &gt; 7</span>); Pure water is neutral (<span class="hl-red">pH = 7</span>). Tooth decay starts below <span class="hl-red">pH 5.5</span>.
+            <span class="hindi-note"><b>हिंदी:</b> अम्ल जलीय विलयन में H⁺ आयन देते हैं और क्षारक OH⁻ आयन देते हैं। उदासीन जल का pH 7 होता है।</span>
+          </li>
+          <li>
+            <span class="hl-blue">Neutralisation Reaction:</span> <span class="hl-red">Acid + Base → Salt + Water</span> (e.g., HCl + NaOH → NaCl + H₂O).
+          </li>
+          <li>
+            <span class="hl-blue">Important Industrial Salts:</span><br>
+            • Bleaching Powder: <span class="hl-red">CaOCl₂</span> (disinfecting water)<br>
+            • Baking Soda: <span class="hl-red">NaHCO₃</span> (antacid &amp; fire extinguisher)<br>
+            • Washing Soda: <span class="hl-red">Na₂CO₃·10H₂O</span> (removes permanent water hardness)<br>
+            • Plaster of Paris (POP): <span class="hl-red">CaSO₄·½H₂O</span> (sets into hard Gypsum <span class="hl-red">CaSO₄·2H₂O</span>)
+            <span class="hindi-note"><b>प्लास्टर ऑफ पेरिस:</b> जिप्सम को 373 K पर गर्म करने से प्लास्टर ऑफ पेरिस बनता है।</span>
+          </li>
+        </ul>
+      `
+    },
+    {
+      chapter: 3,
+      subject: "Chemistry",
+      title: "Chapter 3: Metals and Non-metals",
+      hindiTitle: "अध्याय 3: धातु एवं अधातु",
+      keywords: ["metal", "non-metal", "reactivity", "ionic", "roasting", "calcination", "alloy", "amphoteric", "galvanisation", "mercury", "graphite", "dhatu"],
+      speechText: "Chapter 3 is Metals and Non-metals. Amphoteric oxides like aluminium oxide and zinc oxide react with both acids and bases. Roasting heats sulphide ores in excess air, while calcination heats carbonate ores in limited air.",
+      html: `
+        <ul class="sci-list">
+          <li>
+            <span class="hl-blue">Key Exceptions:</span> <span class="hl-red">Mercury (Hg)</span> is the only liquid metal at room temperature; <span class="hl-red">Gallium &amp; Caesium</span> have very low melting points; <span class="hl-red">Graphite</span> (carbon) conducts electricity; <span class="hl-red">Iodine</span> is a lustrous non-metal.
+          </li>
+          <li>
+            <span class="hl-blue">Amphoteric Oxides:</span> Metal oxides showing both acidic and basic nature: <span class="hl-red">Al₂O₃</span> and <span class="hl-red">ZnO</span>.
+            <span class="hindi-note"><b>उभयधर्मी ऑक्साइड:</b> Al₂O₃ और ZnO अम्ल तथा क्षारक दोनों से अभिक्रिया कर लवण और जल बनाते हैं।</span>
+          </li>
+          <li>
+            <span class="hl-blue">Reactivity Series:</span> <span class="hl-red">K &gt; Na &gt; Ca &gt; Mg &gt; Al &gt; Zn &gt; Fe &gt; Pb &gt; [H] &gt; Cu &gt; Hg &gt; Ag &gt; Au</span>.
+          </li>
+          <li>
+            <span class="hl-blue">Metallurgy Extraction:</span> <span class="hl-red">Roasting</span> (heating sulphide ore in excess O₂) vs <span class="hl-red">Calcination</span> (heating carbonate ore in limited air). Galvanisation coats iron with <span class="hl-red">Zinc</span>.
+          </li>
+        </ul>
+      `
+    },
+    {
+      chapter: 4,
+      subject: "Chemistry",
+      title: "Chapter 4: Carbon and its Compounds",
+      hindiTitle: "अध्याय 4: कार्बन एवं उसके यौगिक",
+      keywords: ["carbon", "covalent", "catenation", "homologous", "alkane", "alkene", "alkyne", "ethanol", "ethanoic", "esterification", "saponification", "soap", "micelle"],
+      speechText: "Chapter 4 is Carbon and its Compounds. Carbon forms covalent bonds due to tetravalency and catenation. Alkanes have general formula C n H 2n plus 2, alkenes C n H 2n, and alkynes C n H 2n minus 2.",
+      html: `
+        <ul class="sci-list">
+          <li>
+            <span class="hl-blue">Catenation &amp; Tetravalency:</span> Carbon forms long chains and strong <span class="hl-red">covalent bonds</span> by sharing 4 valence electrons.
+            <span class="hindi-note"><b>शृंखलन (Catenation):</b> कार्बन में अन्य कार्बन परमाणुओं के साथ जुड़कर लंबी शृंखला बनाने की अद्वितीय क्षमता होती है।</span>
+          </li>
+          <li>
+            <span class="hl-blue">Hydrocarbon Formulas:</span><br>
+            • Saturated Alkane (single bond): <span class="hl-red">CₙH₂ₙ₊₂</span><br>
+            • Unsaturated Alkene (double bond): <span class="hl-red">CₙH₂ₙ</span><br>
+            • Unsaturated Alkyne (triple bond): <span class="hl-red">CₙH₂ₙ₋₂</span>
+          </li>
+          <li>
+            <span class="hl-blue">Homologous Series:</span> Consecutive members differ by a <span class="hl-red">-CH₂-</span> group and molecular mass of <span class="hl-red">14 u</span>.
+          </li>
+          <li>
+            <span class="hl-blue">Esterification &amp; Saponification:</span><br>
+            • Esterification: <span class="hl-red">CH₃COOH + C₂H₅OH → CH₃COOC₂H₅ + H₂O</span> (sweet-smelling ester).<br>
+            • Soap forms <span class="hl-red">micelles</span> where hydrophobic tails trap oil and hydrophilic heads face water.
+          </li>
+        </ul>
+      `
+    },
+    {
+      chapter: 5,
+      subject: "Biology",
+      title: "Chapter 5: Life Processes",
+      hindiTitle: "अध्याय 5: जैव प्रक्रम",
+      keywords: ["life", "photosynthesis", "respiration", "digestion", "heart", "nephron", "excretion", "xylem", "phloem", "atp", "stoma", "villi", "jaiv prakram"],
+      speechText: "Chapter 5 is Life Processes. During photosynthesis, plants convert carbon dioxide and water into glucose and oxygen using chlorophyll and sunlight. In humans, nephron is the basic filtration unit of the kidney.",
+      html: `
+        <ul class="sci-list">
+          <li>
+            <span class="hl-blue">Photosynthesis Equation:</span> <span class="hl-red">6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O</span> (in presence of Chlorophyll &amp; Sunlight).
+            <span class="hindi-note"><b>प्रकाश संश्लेषण:</b> हरे पौधे क्लोरोफिल और सूर्य के प्रकाश की उपस्थिति में CO₂ और जल से ग्लूकोज बनाते हैं।</span>
+          </li>
+          <li>
+            <span class="hl-blue">Human Digestive Enzymes:</span> Salivary amylase digests starch; Stomach secretes <span class="hl-red">HCl, Pepsin, Mucus</span>; Bile juice emulsifies fats; <span class="hl-red">Villi</span> increase surface area for absorption.
+          </li>
+          <li>
+            <span class="hl-blue">Aerobic vs Anaerobic Respiration:</span> Pyruvate breaks down in mitochondria with O₂ to release <span class="hl-red">38 ATP</span>; lack of O₂ in human muscles forms <span class="hl-red">Lactic Acid</span> (causes cramps).
+          </li>
+          <li>
+            <span class="hl-blue">Transport &amp; Excretion:</span> <span class="hl-red">Xylem</span> carries water upward; <span class="hl-red">Phloem</span> translocates food. <span class="hl-red">Nephron</span> filters nitrogenous waste (urea) in kidneys.
+          </li>
+        </ul>
+      `
+    },
+    {
+      chapter: 6,
+      subject: "Biology",
+      title: "Chapter 6: Control and Coordination",
+      hindiTitle: "अध्याय 6: नियंत्रण एवं समन्वय",
+      keywords: ["neuron", "brain", "reflex", "hormone", "auxin", "gibberellin", "cytokinin", "abscisic", "insulin", "adrenaline", "thyroxine", "synapse", "cerebellum"],
+      speechText: "Chapter 6 is Control and Coordination. The cerebellum maintains posture and balance of the body, while the medulla controls involuntary actions like blood pressure. Auxin promotes cell elongation in plants.",
+      html: `
+        <ul class="sci-list">
+          <li>
+            <span class="hl-blue">Neuron &amp; Reflex Arc:</span> Signal path: <span class="hl-red">Dendrite → Cell Body → Axon → Nerve Ending</span>. Electrical signal converts to chemical signal at the <span class="hl-red">Synapse</span>.
+          </li>
+          <li>
+            <span class="hl-blue">Human Brain Functions:</span><br>
+            • Forebrain (<span class="hl-red">Cerebrum</span>): Thinking, memory, voluntary actions.<br>
+            • Hindbrain (<span class="hl-red">Cerebellum</span>): Posture, balance, precision.<br>
+            • Hindbrain (<span class="hl-red">Medulla</span>): Involuntary actions (BP, salivation, vomiting).
+            <span class="hindi-note"><b>मस्तिष्क के भाग:</b> अनुमस्तिष्क (Cerebellum) शरीर का संतुलन बनाए रखता है और मेडुला अनैच्छिक क्रियाओं को नियंत्रित करता है।</span>
+          </li>
+          <li>
+            <span class="hl-blue">Plant &amp; Animal Hormones:</span> <span class="hl-red">Auxin</span> (phototropism), <span class="hl-red">Abscisic Acid</span> (inhibits growth/wilting). <span class="hl-red">Insulin</span> regulates blood sugar; <span class="hl-red">Thyroxine</span> needs iodine (prevents goitre).
+          </li>
+        </ul>
+      `
+    },
+    {
+      chapter: 7,
+      subject: "Biology",
+      title: "Chapter 7: How do Organisms Reproduce?",
+      hindiTitle: "अध्याय 7: जीव जनन कैसे करते हैं?",
+      keywords: ["reproduce", "reproduction", "fission", "budding", "regeneration", "vegetative", "flower", "pollination", "fertilisation", "placenta", "dna", "janan"],
+      speechText: "Chapter 7 is How do Organisms Reproduce. Asexual reproduction includes binary fission in Amoeba, budding in Hydra, and regeneration in Planaria. In humans, fertilisation takes place in the oviduct or fallopian tube.",
+      html: `
+        <ul class="sci-list">
+          <li>
+            <span class="hl-blue">Asexual Reproduction Types:</span> <span class="hl-red">Binary Fission</span> (Amoeba, Leishmania), <span class="hl-red">Multiple Fission</span> (Plasmodium), <span class="hl-red">Budding</span> (Hydra, Yeast), <span class="hl-red">Regeneration</span> (Planaria), <span class="hl-red">Spore Formation</span> (Rhizopus).
+          </li>
+          <li>
+            <span class="hl-blue">Sexual Reproduction in Plants:</span> Stamen (male) produces pollen; Pistil (female) has stigma, style, ovary. After fertilisation: <span class="hl-red">Ovule → Seed</span> and <span class="hl-red">Ovary → Fruit</span>.
+            <span class="hindi-note"><b>पुष्पी पादपों में जनन:</b> निषेचन के बाद बीजांड (Ovule) से बीज तथा अंडाशय (Ovary) से फल बनता है।</span>
+          </li>
+          <li>
+            <span class="hl-blue">Human Reproduction:</span> Fertilisation occurs in <span class="hl-red">Oviduct (Fallopian tube)</span>. Embryo receives nutrition and oxygen via <span class="hl-red">Placenta</span>.
+          </li>
+        </ul>
+      `
+    },
+    {
+      chapter: 8,
+      subject: "Biology",
+      title: "Chapter 8: Heredity",
+      hindiTitle: "अध्याय 8: आनुवंशिकता",
+      keywords: ["heredity", "mendel", "gene", "allele", "dominant", "recessive", "monohybrid", "dihybrid", "chromosome", "sex determination", "anuvanshikta"],
+      speechText: "Chapter 8 is Heredity. Gregor Mendel's monohybrid cross gives a phenotypic ratio of 3 is to 1, and dihybrid cross gives 9 is to 3 is to 3 is to 1. Sex of a human child is determined by the chromosome inherited from the father.",
+      html: `
+        <ul class="sci-list">
+          <li>
+            <span class="hl-blue">Mendel's Monohybrid Cross:</span> F₂ Phenotypic ratio = <span class="hl-red">3 : 1</span> (Tall : Dwarf); Genotypic ratio = <span class="hl-red">1 : 2 : 1</span> (<span class="hl-red">TT : Tt : tt</span>).
+          </li>
+          <li>
+            <span class="hl-blue">Mendel's Dihybrid Cross:</span> F₂ Phenotypic ratio = <span class="hl-red">9 : 3 : 3 : 1</span> (demonstrates <span class="hl-red">Law of Independent Assortment</span>).
+          </li>
+          <li>
+            <span class="hl-blue">Sex Determination in Humans:</span> Mother has <span class="hl-red">XX</span> chromosomes; Father has <span class="hl-red">XY</span> chromosomes. X from father → Girl (XX); Y from father → Boy (XY).
+            <span class="hindi-note"><b>लिंग निर्धारण:</b> मानव में बच्चे का लिंग पिता से प्राप्त होने वाले X या Y गुणसूत्र पर निर्भर करता है।</span>
+          </li>
+        </ul>
+      `
+    },
+    {
+      chapter: 9,
+      subject: "Physics",
+      title: "Chapter 9: Light – Reflection and Refraction",
+      hindiTitle: "अध्याय 9: प्रकाश – परावर्तन तथा अपवर्तन",
+      keywords: ["light", "reflection", "refraction", "mirror", "lens", "focal", "magnification", "snell", "refractive index", "power", "dioptre", "concave", "convex", "prakash"],
+      speechText: "Chapter 9 is Light Reflection and Refraction. Mirror formula is 1 by f equals 1 by v plus 1 by u. Lens formula is 1 by f equals 1 by v minus 1 by u. Power of a lens is reciprocal of focal length in metres, measured in Dioptre.",
+      html: `
+        <ul class="sci-list">
+          <li>
+            <span class="hl-blue">Mirror Formula &amp; Magnification:</span> <span class="hl-red">1/f = 1/v + 1/u</span> | Magnification <span class="hl-red">m = h'/h = -v/u</span> | Focal length <span class="hl-red">f = R / 2</span>.
+            <span class="hindi-note"><b>दर्पण सूत्र:</b> 1/f = 1/v + 1/u, जहाँ f फोकस दूरी, v प्रतिबिंब दूरी और u बिंब दूरी है।</span>
+          </li>
+          <li>
+            <span class="hl-blue">Snell's Law &amp; Refractive Index:</span> <span class="hl-red">sin i / sin r = constant (n₂₁)</span> | Absolute Refractive Index <span class="hl-red">n = c / v</span> (<span class="hl-red">c = 3 × 10⁸ m/s</span>).
+          </li>
+          <li>
+            <span class="hl-blue">Lens Formula &amp; Power:</span> <span class="hl-red">1/f = 1/v - 1/u</span> | Magnification <span class="hl-red">m = h'/h = v/u</span> | Power <span class="hl-red">P = 1 / f (in metres)</span>, SI Unit = <span class="hl-red">Dioptre (D)</span>.
+          </li>
+        </ul>
+      `
+    },
+    {
+      chapter: 10,
+      subject: "Physics",
+      title: "Chapter 10: The Human Eye and the Colourful World",
+      hindiTitle: "अध्याय 10: मानव नेत्र तथा रंगबिरंगा संसार",
+      keywords: ["eye", "myopia", "hypermetropia", "presbyopia", "prism", "dispersion", "rainbow", "scattering", "tyndall", "twinkling", "retina", "manav netra"],
+      speechText: "Chapter 10 is The Human Eye and the Colourful World. Myopia or near-sightedness is corrected using a concave lens, while hypermetropia or far-sightedness is corrected using a convex lens. Blue colour of the sky is due to scattering of light.",
+      html: `
+        <ul class="sci-list">
+          <li>
+            <span class="hl-blue">Human Eye Limits:</span> Real, inverted image forms on <span class="hl-red">Retina</span>; Near point = <span class="hl-red">25 cm</span>; Far point = <span class="hl-red">Infinity (∞)</span>.
+          </li>
+          <li>
+            <span class="hl-blue">Vision Defects &amp; Correction:</span><br>
+            • <span class="hl-red">Myopia</span> (Near-sightedness): Corrected by <span class="hl-red">Concave lens</span>.<br>
+            • <span class="hl-red">Hypermetropia</span> (Far-sightedness): Corrected by <span class="hl-red">Convex lens</span>.<br>
+            • <span class="hl-red">Presbyopia</span>: Corrected by <span class="hl-red">Bifocal lens</span>.
+            <span class="hindi-note"><b>दृष्टि दोष:</b> निकट दृष्टि दोष (Myopia) के लिए अवतल लेंस और दूर दृष्टि दोष (Hypermetropia) के लिए उत्तल लेंस का उपयोग होता है।</span>
+          </li>
+          <li>
+            <span class="hl-blue">Dispersion &amp; Scattering:</span> Prism splits white light into <span class="hl-red">VIBGYOR</span> (Violet bends most, Red bends least). <span class="hl-red">Scattering of light</span> causes blue sky and Tyndall effect.
+          </li>
+        </ul>
+      `
+    },
+    {
+      chapter: 11,
+      subject: "Physics",
+      title: "Chapter 11: Electricity",
+      hindiTitle: "अध्याय 11: विद्युत",
+      keywords: ["electricity", "current", "ohm", "resistance", "resistivity", "series", "parallel", "power", "joule", "heating", "volt", "ampere", "kwh", "vidyut"],
+      speechText: "Chapter 11 is Electricity. According to Ohm's law, potential difference V equals current I multiplied by resistance R. Joule's law of heating states that heat H equals I squared R t. One kilowatt hour equals 3.6 into 10 to the power 6 Joules.",
+      html: `
+        <ul class="sci-list">
+          <li>
+            <span class="hl-blue">Charge, Current &amp; Voltage:</span> <span class="hl-red">Q = n·e</span> (e = 1.6 × 10⁻¹⁹ C) | Current <span class="hl-red">I = Q / t</span> (Ampere) | Voltage <span class="hl-red">V = W / Q</span> (Volt).
+          </li>
+          <li>
+            <span class="hl-blue">Ohm's Law &amp; Resistivity:</span> <span class="hl-red">V = I × R</span> | Resistance <span class="hl-red">R = ρ (l / A)</span> (Unit: Ohm Ω; Resistivity ρ unit: Ω·m).
+            <span class="hindi-note"><b>ओम का नियम:</b> स्थिर ताप पर किसी चालक के सिरों का विभवांतर उसमें प्रवाहित विद्युत धारा के समानुपाती होता है (V = IR)।</span>
+          </li>
+          <li>
+            <span class="hl-blue">Series &amp; Parallel Combinations:</span> Series: <span class="hl-red">Rₛ = R₁ + R₂ + R₃</span> | Parallel: <span class="hl-red">1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃</span>.
+          </li>
+          <li>
+            <span class="hl-blue">Heating Effect &amp; Power:</span> Heat <span class="hl-red">H = I²Rt = VIt</span> | Power <span class="hl-red">P = VI = I²R = V²/R</span> (Watt) | <span class="hl-red">1 kWh = 3.6 × 10⁶ J</span>.
+          </li>
+        </ul>
+      `
+    },
+    {
+      chapter: 12,
+      subject: "Physics",
+      title: "Chapter 12: Magnetic Effects of Electric Current",
+      hindiTitle: "अध्याय 12: विद्युत धारा के चुंबकीय प्रभाव",
+      keywords: ["magnetic", "magnet", "solenoid", "fleming", "left hand", "fuse", "overloading", "short circuit", "right hand thumb", "ac", "dc", "chumbak"],
+      speechText: "Chapter 12 is Magnetic Effects of Electric Current. Magnetic field lines never intersect each other. Fleming's left-hand rule gives the direction of force on a current-carrying conductor placed in a magnetic field.",
+      html: `
+        <ul class="sci-list">
+          <li>
+            <span class="hl-blue">Magnetic Field Lines:</span> Travel from <span class="hl-red">North to South</span> outside a magnet and South to North inside; <span class="hl-red">never intersect</span>.
+          </li>
+          <li>
+            <span class="hl-blue">Right-Hand Thumb Rule &amp; Solenoid:</span> Thumb = <span class="hl-red">Current</span>; Fingers = <span class="hl-red">Magnetic Field</span>. Field inside a solenoid is <span class="hl-red">uniform</span> (parallel straight lines).
+          </li>
+          <li>
+            <span class="hl-blue">Fleming's Left-Hand Rule:</span> Thumb = <span class="hl-red">Force/Motion</span>, Forefinger = <span class="hl-red">Magnetic Field</span>, Middle Finger = <span class="hl-red">Current</span>.
+            <span class="hindi-note"><b>फ्लेमिंग का वामहस्त नियम:</b> अंगूठा बल की दिशा, तर्जनी चुंबकीय क्षेत्र और मध्यमा विद्युत धारा की दिशा दर्शाती है।</span>
+          </li>
+          <li>
+            <span class="hl-blue">Domestic Safety:</span> Live wire (Red, <span class="hl-red">220 V, 50 Hz AC</span>), Neutral (Black), Earth (Green). <span class="hl-red">Electric Fuse</span> protects against overloading and short-circuiting.
+          </li>
+        </ul>
+      `
+    },
+    {
+      chapter: 13,
+      subject: "Environment",
+      title: "Chapter 13: Our Environment",
+      hindiTitle: "अध्याय 13: हमारा पर्यावरण",
+      keywords: ["environment", "ecosystem", "food chain", "trophic", "10%", "ten percent", "ozone", "cfc", "biodegradable", "biomagnification", "paryavaran"],
+      speechText: "Chapter 13 is Our Environment. According to the 10 percent law, only 10 percent of energy is transferred to the next trophic level. Ozone layer protects Earth from harmful ultraviolet radiation and is depleted by chlorofluorocarbons.",
+      html: `
+        <ul class="sci-list">
+          <li>
+            <span class="hl-blue">10% Energy Law:</span> Only <span class="hl-red">10% of energy</span> transfers from one trophic level to the next; energy flow is strictly <span class="hl-red">unidirectional</span>.
+            <span class="hindi-note"><b>10% का नियम:</b> एक पोषी स्तर से अगले पोषी स्तर में केवल 10% ऊर्जा ही स्थानांतरित होती है।</span>
+          </li>
+          <li>
+            <span class="hl-blue">Biological Magnification:</span> Harmful non-biodegradable chemicals (DDT) accumulate in highest concentration in <span class="hl-red">humans (top trophic level)</span>.
+          </li>
+          <li>
+            <span class="hl-blue">Ozone Layer Depletion:</span> Ozone (<span class="hl-red">O₃</span>) shields Earth from <span class="hl-red">UV rays</span> (which cause skin cancer); depleted by <span class="hl-red">CFCs</span>.
+          </li>
+        </ul>
+      `
+    }
+  ];
+
+  /* ============================================================================
+     2. STATE & JARVIS INDIAN ACCENT SPEECH ENGINE (HINDI + ENGLISH)
+     ============================================================================ */
+  let autoSpeakEnabled = true;
+  let accentPreference = "both"; // "both", "en-IN", "hi-IN"
+  let speechRate = 1.0;
+  let currentTextSize = 15;
+  let availableVoices = [];
+
+  const chatStream = document.getElementById("chat-stream");
+  const chapterRibbon = document.getElementById("chapter-ribbon");
+
+  function loadSystemVoices() {
+    if ("speechSynthesis" in window) {
+      availableVoices = window.speechSynthesis.getVoices();
+    }
+  }
+
+  if ("speechSynthesis" in window) {
+    loadSystemVoices();
+    window.speechSynthesis.onvoiceschanged = loadSystemVoices;
+  }
+
+  function pickBestIndianVoice(langCode) {
+    if (!availableVoices.length) loadSystemVoices();
+    // Prefer exact Indian locale (en-IN or hi-IN)
+    let match = availableVoices.find(v => v.lang.toLowerCase() === langCode.toLowerCase());
+    if (!match) {
+      const prefix = langCode.split("-")[0].toLowerCase();
+      match = availableVoices.find(v => v.lang.toLowerCase().startsWith(prefix));
+    }
+    return match || null;
+  }
+
+  function speakJarvis(rawText, forceSpeak = false) {
+    if (!("speechSynthesis" in window)) return;
+    if (!autoSpeakEnabled && !forceSpeak) return;
+
+    window.speechSynthesis.cancel();
+
+    // Strip HTML tags for clean speech
+    const cleanText = rawText.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    if (!cleanText) return;
+
+    if (accentPreference === "both") {
+      // Split English segments and Devanagari Hindi segments so each speaks in its native Indian accent
+      const parts = cleanText.split(/([\u0900-\u097F\s।,?!0-9]+)/).filter(p => p.trim().length > 0);
+      parts.forEach(part => {
+        const isHindi = /[\u0900-\u097F]/.test(part);
+        const utter = new SpeechSynthesisUtterance(part.trim());
+        utter.lang = isHindi ? "hi-IN" : "en-IN";
+        const voice = pickBestIndianVoice(utter.lang);
+        if (voice) utter.voice = voice;
+        utter.rate = speechRate;
+        utter.pitch = 1.02;
+        window.speechSynthesis.speak(utter);
+      });
+    } else {
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = accentPreference;
+      const voice = pickBestIndianVoice(accentPreference);
+      if (voice) utter.voice = voice;
+      utter.rate = speechRate;
+      utter.pitch = 1.02;
+      window.speechSynthesis.speak(utter);
+    }
+  }
+
+  function stopSpeaking() {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function greetJarvis() {
+    const greeting = "Namaste! I am Jarvis Science, your Class 10 NCERT AI tutor. मैं हिंदी और अंग्रेज़ी दोनों भाषाओं में आपकी मदद कर सकता हूँ। Ask me any formula, definition, or calculation!";
+    speakJarvis(greeting, true);
+  }
+
+  function cycleLanguageMode() {
+    const btn = document.getElementById("lang-mode-btn");
+    const select = document.getElementById("voice-accent-select");
+    if (accentPreference === "both") {
+      accentPreference = "en-IN";
+      btn.textContent = "Voice: Indian English";
+    } else if (accentPreference === "en-IN") {
+      accentPreference = "hi-IN";
+      btn.textContent = "Voice: Hindi (हिंदी)";
+    } else {
+      accentPreference = "both";
+      btn.textContent = "Voice: Hindi + English";
+    }
+    select.value = accentPreference;
+  }
+
+  function updateAccent() {
+    accentPreference = document.getElementById("voice-accent-select").value;
+    const btn = document.getElementById("lang-mode-btn");
+    if (accentPreference === "both") btn.textContent = "Voice: Hindi + English";
+    else if (accentPreference === "en-IN") btn.textContent = "Voice: Indian English";
+    else btn.textContent = "Voice: Hindi (हिंदी)";
+  }
+
+  function toggleAutoSpeak() {
+    autoSpeakEnabled = !autoSpeakEnabled;
+    document.getElementById("autospeak-btn").textContent = autoSpeakEnabled ? "ON" : "OFF";
+    if (!autoSpeakEnabled) stopSpeaking();
+  }
+
+  function setRate(val) {
+    speechRate = val;
+  }
+
+  /* ============================================================================
+     3. UI RENDERING & CHAPTER INITIALIZATION
+     ============================================================================ */
+  function appendMessage(title, bodyHtml, sender = "bot", speechOverride = "") {
+    const card = document.createElement("div");
+    card.className = `msg-bubble ${sender === "user" ? "msg-user" : "msg-bot"}`;
+    card.style.fontSize = currentTextSize + "px";
+
+    if (sender === "user") {
+      card.textContent = bodyHtml;
+    } else {
+      const safeSpeech = (speechOverride || bodyHtml.replace(/<[^>]*>/g, " ")).replace(/"/g, "&quot;");
+      card.innerHTML = `
+        <div class="card-header-row">
+          <div class="card-heading">${title}</div>
+          <button class="speak-msg-btn" onclick="speakJarvis(this.dataset.speech, true)" data-speech="${safeSpeech}">🔊 Listen</button>
+        </div>
+        <div>${bodyHtml}</div>
+      `;
+      if (speechOverride) {
+        speakJarvis(speechOverride, false);
+      }
+    }
+
+    chatStream.appendChild(card);
+    chatStream.scrollTop = chatStream.scrollHeight;
+  }
+
+  function initApp() {
+    // Populate Chapter 1 to 13 Pills
+    SCIENCE_SYLLABUS.forEach(item => {
+      const btn = document.createElement("button");
+      btn.className = "chap-pill";
+      btn.textContent = `Ch ${item.chapter}`;
+      btn.title = item.title;
+      btn.onclick = () => {
+        appendMessage("", `${item.title} (${item.hindiTitle})`, "user");
+        appendMessage(`${item.title} • ${item.hindiTitle}`, item.html, "bot", item.speechText);
+      };
+      chapterRibbon.appendChild(btn);
+    });
+
+    const welcomeTitle = "Namaste! I am Jarvis Science AI (कक्षा 10 विज्ञान)";
+    const welcomeHtml = `
+      <span class="hl-blue">Namaste!</span> I am <span class="hl-red">Jarvis Science</span>, your offline Class 10 NCERT tutor.<br>
+      <span class="hindi-note"><b>नमस्ते! मैं जार्विस साइंस हूँ।</b> मैं आपको भौतिकी (Physics), रसायन (Chemistry) और जीव विज्ञान (Biology) हिंदी और अंग्रेज़ी दोनों में समझा सकता हूँ।</span><br>
+      • <span class="hl-blue">Blue Highlights:</span> Core concepts, laws &amp; definitions.<br>
+      • <span class="hl-red">Red Highlights:</span> Formulas, chemical equations &amp; exam rules.<br>
+      • Click <b>🔊 Listen</b> on any answer to hear Jarvis speak in an Indian accent, or open <b>⚙ SETTINGS &amp; TOOLS</b> for the Calculator &amp; Physics Solver!
+    `;
+    const welcomeSpeech = "Namaste! I am Jarvis Science, your Class 10 NCERT AI tutor. नमस्ते! मैं जार्विस साइंस हूँ। Ask me any chapter, formula, or math calculation
+appendMessage(welcomeTitle, welcomeHtml, "bot", welcomeSpeech);
+}
+
+/* ============================================================================
+4. SAFE ARITHMETIC ENGINE & NATURAL LANGUAGE QUERY ROUTER
+============================================================================ /
+function evaluateSafeMath(raw) {
+const normalized = raw.replace(/×/g, "").replace(/÷/g, "/").replace(/^/g, "**").trim();
+if (/^[0-9+-/().\s]+$/.test(normalized) && /[+-*/]/.test(normalized)) {
+try {
+const val = Function('"use strict"; return (' + normalized + ')')();
+if (typeof val === "number" && isFinite(val)) {
+const rounded = Number(val.toFixed(6));
+return {
+title: "Jarvis Math & Science Calculator",
+html: `
+Expression: ${raw}
+
+Calculated Answer: ${rounded}
+
+गणना परिणाम: raw का उत्तर {rounded} है।
+
+`, speech: `The calculated answer for \${raw} is rounded. इसका उत्तर {rounded} है।` }; 
+
+} } catch (err) { return null; }
+
+}
+return null;
+}
+
+function processQuery(input) {
+const q = input.toLowerCase().trim();
+
+// 1. Greeting check
+if (["hi", "hello", "namaste", "jarvis", "who are you", "kaun ho"].some(w => q === w || q.startsWith(w + " "))) {
+return {
+title: "Namaste! I am Jarvis Science",
+html: `
+
+Namaste Student!
+
+I am Jarvis Science, ready to help you master Class 10 Science offline.
+
+नमस्ते! आप मुझसे किसी भी अध्याय (Chapter 1 से 13), सूत्र (Formula) या गणित की गणना के बारे में पूछ सकते हैं।
+
+`, speech: "Namaste! I am Jarvis Science. How can I help you with Class 10 Science today? नमस्ते, मैं आपकी क्या सहायता कर सकता हूँ?"
+
+};
+}
+
+// 2. Direct Math Expression check
+const mathObj = evaluateSafeMath(q);
+if (mathObj) return mathObj;
+
+// 3. All Formulas Sheet request
+if (q.includes("formula") || q.includes("sutra") || q.includes("सूत्र")) {
+return {
+title: "NCERT Class 10 Master Formula Sheet (सभी महत्वपूर्ण सूत्र)",
+html: `
+
+Mirror Formula: 1/f = 1/v + 1/u | Magnification m = -v/uLens Formula: 1/f = 1/v - 1/u | Power P = 1/f (in m)Snell's Law: n = sin i / sin r = c / vOhm's Law: V = I × R | Resistance R = ρ(l / A)Electric Power & Heat: P = VI = I²R = V²/R | H = I²RtHydrocarbons: Alkane CₙH₂ₙ₊₂ | Alkene CₙH₂ₙ | Alkyne CₙH₂ₙ₋₂`, speech: "Here are the most important Class 10 Physics and Chemistry formulas. Mirror formula 1 by f equals 1 by v plus 1 by u, and Ohm's law V equals I R."
+
+};
+}
+
+// 4. Chapter Number lookup (e.g., "chapter 9", "ch 11")
+const chapNumMatch = q.match(/(?:chapter|ch|अध्याय)\s*(\d{1,2})/);
+if (chapNumMatch) {
+const num = parseInt(chapNumMatch [1], 10);
+const found = SCIENCE_SYLLABUS.find(c => c.chapter === num);
+if (found) {
+return {
+title: found.title • {found.hindiTitle},
+html: found.html,
+speech: found.speechText
+};
+}
+}
+
+// 5. Keyword / Topic Search across all 13 chapters
+const matchedChapters = SCIENCE_SYLLABUS.filter(c =>
+c.title.toLowerCase().includes(q) ||
+c.subject.toLowerCase() === q ||
+c.keywords.some(kw => q.includes(kw))
+);
+
+if (matchedChapters.length > 0) {
+const combinedTitle = matchedChapters.map(m => m.title).join(" & ");
+const combinedHtml = matchedChapters.map(m => <div style="margin-bottom:10px;"><b>m.hindiTitle</b>{m.html}</div>).join("");
+const combinedSpeech = matchedChapters.map(m => m.speechText).join(" ");
+return {
+title: combinedTitle,
+html: combinedHtml,
+speech: combinedSpeech
+};
+}
+
+// 6. Helpful Guidance Fallback
+return {
+title: "Jarvis Topic Assistant",
+html: `
+I did not find an exact match for "${input}". Try asking:
+
+
+• Physics: Ohm's law, mirror formula, lens, myopia, solenoid, Fleming
+
+• Chemistry: Redox, pH, baking soda, POP, reactivity series, esterification
+
+• Biology: Photosynthesis, nephron, brain, hormone, Mendel, ozone
+
+• Math Solver: Type any expression like 240 / 15 or 12 * 12
+
+सुझाव: ऊपर दिए गए किसी भी अध्याय (Ch 1 से Ch 13) पर क्लिक करें या प्रश्न पूछें।
+
+`, speech: "Please try searching a chapter number from 1 to 13, or a science topic like Ohm's law, photosynthesis, or chemical reactions."
+
+};
+}
+
+function handleUserSubmit() {
+const inputEl = document.getElementById("chat-input");
+const text = inputEl.value.trim();
+if (!text) return;
+appendMessage("", text, "user");
+inputEl.value = "";
+const reply = processQuery(text);
+setTimeout(() => {
+appendMessage(reply.title, reply.html, "bot", reply.speech);
+}, 100);
+}
+
+function executeSearch() {
+const searchEl = document.getElementById("global-search");
+const text = searchEl.value.trim();
+if (!text) return;
+appendMessage("", Search: \${text}, "user");
+const reply = processQuery(text);
+appendMessage(reply.title, reply.html, "bot", reply.speech);
+}
+
+/* ============================================================================
+5. SETTINGS DRAWER, CALCULATOR & PHYSICS FORMULA SOLVER
+============================================================================ */
+function toggleDrawer() {
+const drawer = document.getElementById("settings-tools-drawer");
+drawer.style.display = drawer.style.display === "block" ? "none" : "block";
+}
+
+function calcInsert(token) {
+const screen = document.getElementById("calc-screen");
+if (screen.value === "Error") screen.value = "";
+screen.value += token;
+}
+
+function calcClear() {
+document.getElementById("calc-screen").value = "";
+}
+
+function calcBack() {
+const screen = document.getElementById("calc-screen");
+screen.value = screen.value.slice(0, -1);
+}
+
+function calcEvaluate() {
+const screen = document.getElementById("calc-screen");
+try {
+if (!screen.value) return;
+const result = Function('"use strict"; return (' + screen.value + ')')();
+screen.value = Number(result.toFixed(6));
+} catch (e) {
+screen.value = "Error";
+}
+}
+
+function updateSolverPlaceholders() {
+const type = document.getElementById("formula-type").value;
+const a = document.getElementById("val-a");
+const b = document.getElementById("val-b");
+a.value = "";
+b.value = "";
+if (type === "ohm") {
+a.placeholder = "Current I (Ampere)";
+b.placeholder = "Resistance R (Ohm)";
+} else if (type === "power") {
+a.placeholder = "Voltage V (Volt)";
+b.placeholder = "Current I (Ampere)";
+} else {
+a.placeholder = "Image Distance v (cm)";
+b.placeholder = "Object Distance u (cm)";
+}
+
